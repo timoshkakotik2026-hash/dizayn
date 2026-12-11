@@ -1,13 +1,39 @@
-# Конфигурация Apache-сервера для сайта ШТРИХ ИНТЕРЬЕР
+# Конфигурация Apache-сервера (Timeweb, Beget, REG.RU и др.)
+# Примечание: на GitHub Pages, Tilda и Platforma LP этот файл не используется.
 AddDefaultCharset UTF-8
+DirectoryIndex index.html
 
 # Страница ошибки 404
 ErrorDocument 404 /404.html
 
-# Принудительный HTTPS (раскомментируйте 3 строки ниже при включенном SSL на сервере)
-# RewriteEngine On
-# RewriteCond %{HTTPS} off
-# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Блокировка публичного HTTP-доступа к секретам, серверным журналам и инструкции
+<FilesMatch "^(config\.secret\.php|leads\.jsonl|.*\.log|ИНСТРУКЦИЯ_.*\.txt)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^data/ - [F,L]
+
+  # Убираем хвост /index.html (301 редирект на корень /, сохраняя ?admin при необходимости)
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L,QSA]
+
+  # Короткие чистые адреса без .html
+  RewriteRule ^admin/?$ /?admin [R=302,L,QSA]
+  RewriteRule ^privacy/?$ privacy.html [L]
+  RewriteRule ^thanks/?$ thanks.html [L]
+
+  # Принудительный HTTPS (раскомментируйте 2 строки ниже при включённом SSL)
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
 
 # Кэширование изображений и статики для высокой скорости Core Web Vitals
 <IfModule mod_expires.c>

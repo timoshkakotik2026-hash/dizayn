@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, follow" />
   <title>Страница не найдена (404) — ШТРИХ ИНТЕРЬЕР</title>
-  <link rel="icon" type="image/png" href="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/c84b84e13ff0e233377dbcfdf86a0c3d.png" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -132,8 +132,8 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html">
-      <img src="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/c84b84e13ff0e233377dbcfdf86a0c3d.png" alt="ШТРИХ ИНТЕРЬЕР" />
+    <a class="brand" href="./">
+      <img src="images/logo.png" alt="ШТРИХ ИНТЕРЬЕР" />
       <span>ШТРИХ ИНТЕРЬЕР</span>
     </a>
     <a class="phone" href="tel:+79037864084">+7 (903) 786-40-84</a>
@@ -145,12 +145,13 @@
       <h1>Такой страницы нет или она переехала</h1>
       <p>Возможно, ссылка устарела или в адресе допущена опечатка. Перейдите на главную страницу, посмотрите портфолио студии или рассчитайте стоимость дизайн-проекта в калькуляторе.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="index.html">На главную</a>
-        <a class="btn btn-outline" href="index.html#portfolio">Портфолио</a>
-        <a class="btn btn-outline" href="index.html#calculator">Калькулятор</a>
-        <a class="btn btn-outline" href="index.html#contacts">Контакты</a>
+        <a class="btn btn-primary" href="./">На главную</a>
+        <a class="btn btn-outline" href="./#portfolio">Портфолио</a>
+        <a class="btn btn-outline" href="./#calculator">Калькулятор</a>
+        <a class="btn btn-outline" href="./#contacts">Контакты</a>
       </div>
     </div>
   </main>
+  <script>if(location.protocol==='file:'){document.querySelectorAll('a[href^="./"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/^\.\//,'index.html'));});}</script>
 </body>
 </html>

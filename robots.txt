@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /send.php
+Disallow: /config.secret.php
+Disallow: /data/
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&ysclid /
 
 User-agent: Yandex
@@ -20,5 +24,6 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+# При смене домена замените inovikova.com на ваш актуальный домен:
 Sitemap: https://inovikova.com/sitemap.xml
 Host: https://inovikova.com

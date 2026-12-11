@@ -23,7 +23,7 @@
   <meta id="og-url" property="og:url" content="https://inovikova.com/" />
   <meta id="og-image" property="og:image" content="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/cd49407a610d3445e112b604da11351d.png" />
 
-  <link id="site-favicon" rel="icon" type="image/png" href="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/c84b84e13ff0e233377dbcfdf86a0c3d.png" />
+  <link id="site-favicon" rel="icon" type="image/png" href="images/logo.png" />
 
   <!-- Шрифты студии -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,8 +42,8 @@
         "@id": "https://inovikova.com/#organization",
         "name": "ШТРИХ ИНТЕРЬЕР — студия дизайна Ирины Новиковой",
         "url": "https://inovikova.com/",
-        "logo": "https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/c84b84e13ff0e233377dbcfdf86a0c3d.png",
-        "image": "https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/eb45365992174d6f61b2fcfc8f452d9b.jpg",
+        "logo": "https://inovikova.com/images/logo.png",
+        "image": "https://inovikova.com/images/irina-novikova.jpg",
         "telephone": "+7 (903) 786-40-84",
         "email": "inovikova.design@yandex.ru",
         "priceRange": "2500-5000 RUB/m2",
@@ -430,7 +430,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: clamp(12px, 1.7vw, 22px);
     }
 
     .nav-links a {
@@ -507,7 +507,7 @@
        ========================================================================= */
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       gap: clamp(22px, 3.2vw, 42px);
       align-items: center;
     }
@@ -635,6 +635,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       transition: opacity 0.25s ease, transform 0.6s ease;
     }
 
@@ -654,7 +655,7 @@
 
     .hc-info { min-width: 0; }
     .hc-label { font-family: var(--font-mono); font-size: 11px; color: var(--brass); }
-    .hc-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hc-title { font-size: 13px; font-weight: 600; line-height: 1.3; }
     .hc-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .icon-circle {
@@ -1205,7 +1206,7 @@
     }
 
     /* =========================================================================
-       МОДАЛЬНЫЕ ОКНА И СКРЫТАЯ ЗАЩИЩЁННАЯ АДМИН-ПАНЕЛЬ
+       МОДАЛЬНЫЕ ОКНА И ПАНЕЛЬ УПРАВЛЕНИЯ (ВХОД: /admin, ?admin ИЛИ Ctrl+Shift+A)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1267,6 +1268,9 @@
     .admin-pane { display: none; }
     .admin-pane.active { display: block; }
     .admin-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .adm-hint { padding: 9px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; color: var(--ink-muted); line-height: 1.45; margin-bottom: 10px; }
+    .adm-hint.warn { background: #fff8ed; border-color: rgba(180, 83, 9, 0.28); color: #8a4208; }
+    .adm-subhint { display: block; font-size: 11px; color: var(--ink-muted); font-weight: 400; margin-top: 2px; }
     .deliverables-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; list-style: none; font-size: 13px; margin-bottom: 14px; }
     .deliverables-list li { padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; gap: 8px; }
 
@@ -1331,7 +1335,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="ШТРИХ ИНТЕРЬЕР — на главную">
-        <img id="hdr-logo" class="brand-logo" src="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/c84b84e13ff0e233377dbcfdf86a0c3d.png" alt="Логотип ШТРИХ ИНТЕРЬЕР" width="38" height="38" />
+        <img id="hdr-logo" class="brand-logo" src="images/logo.png" alt="Логотип ШТРИХ ИНТЕРЬЕР" width="38" height="38" />
         <div class="brand-text">
           <span class="brand-name" id="hdr-brand">ШТРИХ ИНТЕРЬЕР</span>
           <span class="brand-sub" id="hdr-sub">Дизайн · Ремонт · Комплектация</span>
@@ -1413,7 +1417,7 @@
           </div>
 
           <div class="hero-author-strip">
-            <img class="hero-author-avatar" id="hero-founder-thumb" src="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/eb45365992174d6f61b2fcfc8f452d9b.jpg" alt="Ирина Новикова — ведущий дизайнер" width="36" height="36" />
+            <img class="hero-author-avatar" id="hero-founder-thumb" src="images/irina-novikova.jpg" alt="Ирина Новикова — ведущий дизайнер" width="36" height="36" />
             <div class="hero-author-meta">
               <strong id="hero-founder-name">Ирина Новикова</strong>
               <span id="hero-founder-role">Руководитель студии · Член Союза Дизайнеров России</span>
@@ -1522,9 +1526,9 @@
             <div class="calc-group">
               <div class="calc-label"><span>Тип объекта</span></div>
               <div class="calc-pills" id="calc-obj-type">
-                <button type="button" class="calc-pill active" data-val="flat" data-mult="1">Квартира</button>
-                <button type="button" class="calc-pill" data-val="house" data-mult="1">Коттедж / дом</button>
-                <button type="button" class="calc-pill" data-val="office" data-mult="1.05">Офис / коммерция</button>
+                <button type="button" class="calc-pill active" data-val="flat" data-mult="1" id="calc-pill-flat">Квартира</button>
+                <button type="button" class="calc-pill" data-val="house" data-mult="1" id="calc-pill-house">Коттедж / дом</button>
+                <button type="button" class="calc-pill" data-val="office" data-mult="1.05" id="calc-pill-office">Офис / коммерция</button>
               </div>
             </div>
 
@@ -1544,11 +1548,11 @@
             <div class="calc-group" style="margin-bottom:0;">
               <div class="calc-label"><span>Дополнительные услуги студии</span></div>
               <div class="calc-addons">
-                <label class="calc-check"><input type="checkbox" id="opt-repair" /> Ремонт с нашими бригадами</label>
-                <label class="calc-check"><input type="checkbox" id="opt-furniture" /> Кухня / мебель нашего цеха</label>
-                <label class="calc-check"><input type="checkbox" id="opt-curtains" /> Пошив штор и текстиль</label>
-                <label class="calc-check"><input type="checkbox" id="opt-supervision" /> Авторский надзор</label>
-                <label class="calc-check"><input type="checkbox" id="opt-bti" /> Согласование в БТИ</label>
+                <label class="calc-check"><input type="checkbox" id="opt-repair" /> <span id="lbl-opt-repair">Ремонт с нашими бригадами</span></label>
+                <label class="calc-check"><input type="checkbox" id="opt-furniture" /> <span id="lbl-opt-furniture">Кухня / мебель нашего цеха</span></label>
+                <label class="calc-check"><input type="checkbox" id="opt-curtains" /> <span id="lbl-opt-curtains">Пошив штор и текстиль</span></label>
+                <label class="calc-check"><input type="checkbox" id="opt-supervision" /> <span id="lbl-opt-supervision">Авторский надзор</span></label>
+                <label class="calc-check"><input type="checkbox" id="opt-bti" /> <span id="lbl-opt-bti">Согласование в БТИ</span></label>
               </div>
             </div>
           </div>
@@ -1691,7 +1695,7 @@
 
         <div class="founder-grid">
           <div class="founder-photo-wrap">
-            <img id="founder-photo" src="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/eb45365992174d6f61b2fcfc8f452d9b.jpg" alt="Ирина Новикова — ведущий дизайнер студии ШТРИХ ИНТЕРЬЕР" loading="lazy" />
+            <img id="founder-photo" src="images/irina-novikova.jpg" alt="Ирина Новикова — ведущий дизайнер студии ШТРИХ ИНТЕРЬЕР" loading="lazy" />
           </div>
           <div>
             <div class="sec-kicker">ВЕДУЩИЙ ДИЗАЙНЕР</div>
@@ -1808,6 +1812,7 @@
           <p style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">Оставьте контакты — сориентируем по бюджету, срокам и предложим удобный формат работы.</p>
 
           <form class="lead-form" data-source="Форма в разделе контактов">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
             <div class="form-field">
               <label for="cf-name">Ваше имя</label>
               <input id="cf-name" name="name" type="text" class="form-input" placeholder="Например, Юлия" required />
@@ -1840,7 +1845,7 @@
       <div class="footer-grid">
         <div>
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-            <img src="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/c84b84e13ff0e233377dbcfdf86a0c3d.png" alt="ШТРИХ ИНТЕРЬЕР" width="36" height="36" style="border-radius:50%;background:#fff;" />
+            <img src="images/logo.png" alt="ШТРИХ ИНТЕРЬЕР" width="36" height="36" style="border-radius:50%;background:#fff;" />
             <div>
               <strong id="ftr-brand">ШТРИХ ИНТЕРЬЕР</strong>
               <div style="font-size:12px;color:var(--muted-on-dark);">Студия дизайна Ирины Новиковой</div>
@@ -1925,6 +1930,7 @@
 
       <form class="lead-form" id="modal-lead-form" data-source="Модальная форма">
         <input type="hidden" name="meta" id="ml-meta" value="" />
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
         <div class="form-field"><label for="ml-name">Имя</label><input id="ml-name" name="name" type="text" class="form-input" placeholder="Как к вам обращаться?" required /></div>
         <div class="form-field"><label for="ml-phone">Телефон</label><input id="ml-phone" name="phone" type="tel" class="form-input phone-mask" placeholder="+7 (___) ___-__-__" required /></div>
         <div class="form-field"><label for="ml-comment">Комментарий</label><textarea id="ml-comment" name="comment" rows="2" class="form-input" placeholder="Город, ЖК, площадь или вопрос"></textarea></div>
@@ -1965,17 +1971,16 @@
   </div>
 
   <!-- =========================================================================
-       СКРЫТАЯ ЗАЩИЩЁННАЯ АВТОРИЗАЦИЯ В АДМИН-ПАНЕЛЬ
-       На опубликованном сайте нет кнопок входа; вход по URL ?admin или горячим клавишам из инструкции
+       ВХОД В ПАНЕЛЬ УПРАВЛЕНИЯ (/admin, ?admin, #admin или Ctrl+Shift+A)
        ========================================================================= -->
   <div class="modal-backdrop" id="modal-admin-auth" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal-dialog" style="max-width:420px;">
+    <div class="modal-dialog" style="max-width:440px;">
       <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <div class="sec-kicker">ЗАКРЫТЫЙ ДОСТУП</div>
-      <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;margin-bottom:6px;">Вход в панель управления</h3>
-      <p style="font-size:13px;color:var(--ink-muted);margin-bottom:14px;">Введите логин и пароль администратора студии.</p>
+      <div class="sec-kicker">ПАНЕЛЬ УПРАВЛЕНИЯ</div>
+      <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;margin-bottom:6px;">Вход в редактор сайта</h3>
+      <p style="font-size:13px;color:var(--ink-muted);margin-bottom:14px;">Введите логин и пароль администратора (данные входа проверяются по SHA-256 и не хранятся в открытом виде).</p>
       <form id="admin-auth-form">
         <div class="form-field"><label for="auth-login">Логин</label><input id="auth-login" type="text" class="form-input" autocomplete="username" required /></div>
         <div class="form-field"><label for="auth-pass">Пароль</label><input id="auth-pass" type="password" class="form-input" autocomplete="current-password" required /></div>
@@ -1985,35 +1990,42 @@
     </div>
   </div>
 
-  <!-- Скрытая CMS Админ-панель -->
+  <!-- Встроенный CMS-редактор сайта -->
   <div class="modal-backdrop" id="modal-admin" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-dialog wide">
       <button type="button" class="modal-close" data-close-modal aria-label="Закрыть админ-панель">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <div class="sec-kicker">CMS СТУДИИ ШТРИХ ИНТЕРЬЕР</div>
-      <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;">Управление сайтом, SEO, Метрикой и заявками</h3>
-      <p style="font-size:12.5px;color:var(--ink-muted);">Правки применяются сразу. Для публикации на GitHub, сервер или Tilda нажмите «Скачать готовый index.html».</p>
+      <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;">Управление сайтом, галереей, SEO и заявками</h3>
+      <p style="font-size:12.5px;color:var(--ink-muted);">Правки сразу видны в вашем браузере. Чтобы опубликовать изменения для всех посетителей, нажмите «Скачать готовый index.html» и загрузите файл на хостинг.</p>
 
       <div class="admin-tabs">
         <button type="button" class="admin-tab-btn active" data-atab="general">Основное и Контакты</button>
+        <button type="button" class="admin-tab-btn" data-atab="gallery">Галерея 1-го экрана и Портфолио</button>
+        <button type="button" class="admin-tab-btn" data-atab="tariffs">Цены и FAQ</button>
+        <button type="button" class="admin-tab-btn" data-atab="calculator">Калькулятор</button>
+        <button type="button" class="admin-tab-btn" data-atab="quiz">Квиз</button>
         <button type="button" class="admin-tab-btn" data-atab="seo">SEO, Домен и Метрика</button>
-        <button type="button" class="admin-tab-btn" data-atab="tariffs">Цены и Тарифы</button>
-        <button type="button" class="admin-tab-btn" data-atab="portfolio">Портфолио и Фото</button>
-        <button type="button" class="admin-tab-btn" data-atab="integrations">Почта / ВК / Telegram / CRM</button>
-        <button type="button" class="admin-tab-btn" data-atab="leads">Заявки (<span id="adm-leads-cnt">0</span>)</button>
+        <button type="button" class="admin-tab-btn" data-atab="integrations">Заявки и Почта</button>
+        <button type="button" class="admin-tab-btn" data-atab="crm">Внутренняя CRM (<span id="adm-crm-cnt">0</span>)</button>
+        <button type="button" class="admin-tab-btn" data-atab="access">Доступ и Площадки</button>
       </div>
 
-      <!-- Вкладка 1: Основное -->
+      <!-- Вкладка 1: Основное и Контакты -->
       <div class="admin-pane active" id="apane-general">
+        <div class="adm-hint">Подсказка: в поле «Реквизиты» добавьте реальные ИНН и ОГРНИП — они автоматически обновятся в подвале, Политике ПДн и при экспорте <code>privacy.html</code>.</div>
         <div class="admin-grid-2">
           <div class="form-field"><label>Название бренда</label><input id="adm-brand" class="form-input" /></div>
           <div class="form-field"><label>Подзаголовок в шапке</label><input id="adm-sub" class="form-input" /></div>
+          <div class="form-field"><label>Бейдж над заголовком (1-й экран)</label><input id="adm-hero-badge" class="form-input" /></div>
           <div class="form-field"><label>Главный заголовок H1</label><input id="adm-h1" class="form-input" /></div>
           <div class="form-field"><label>Телефон</label><input id="adm-phone" class="form-input" /></div>
           <div class="form-field"><label>Email</label><input id="adm-email" class="form-input" /></div>
-          <div class="form-field"><label>Адрес</label><input id="adm-address" class="form-input" /></div>
-          <div class="form-field"><label>Реквизиты (ИП / ИНН / ОГРНИП)</label><input id="adm-legal" class="form-input" /></div>
+          <div class="form-field"><label>Адрес шоурума</label><input id="adm-address" class="form-input" /></div>
+          <div class="form-field"><label>График работы</label><input id="adm-hours" class="form-input" /></div>
+          <div class="form-field"><label>Реквизиты (ИП / ИНН / ОГРНИП)</label><input id="adm-legal" class="form-input" placeholder="ИП Новикова Ирина, ИНН ..., ОГРНИП ..." /></div>
+          <div class="form-field"><label>Руководитель студии</label><input id="adm-founder-name" class="form-input" /></div>
           <div class="form-field"><label>Лет опыта</label><input id="adm-years" class="form-input" /></div>
           <div class="form-field"><label>Число проектов</label><input id="adm-projects" class="form-input" /></div>
           <div class="form-field"><label>Реализовано объектов</label><input id="adm-realized" class="form-input" /></div>
@@ -2022,15 +2034,97 @@
           <div class="form-field"><label>ВКонтакте</label><input id="adm-vk" class="form-input" /></div>
         </div>
         <div class="form-field"><label>Текст на первом экране</label><textarea id="adm-hero-desc" rows="2" class="form-input"></textarea></div>
+        <div class="form-field"><label>О руководителе (блок «О студии»)</label><textarea id="adm-founder-bio" rows="2" class="form-input"></textarea></div>
       </div>
 
-      <!-- Вкладка 2: SEO, Домен, Яндекс.Метрика и VK Пиксель -->
-      <div class="admin-pane" id="apane-seo">
+      <!-- Вкладка 2: Галерея 1-го экрана и Портфолио -->
+      <div class="admin-pane" id="apane-gallery">
+        <div class="adm-hint">
+          Указывайте URL, локальный путь <code>images/foto.jpg</code> или загрузите файл с ПК. Подпись должна соответствовать изображению.
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:13px;font-weight:800;">Слайдер первого экрана</span>
+          <button type="button" class="btn btn-dark btn-sm" id="adm-add-slide">+ Добавить слайд</button>
+        </div>
+        <div id="adm-slides-list" style="display:flex;flex-direction:column;gap:8px;max-height:24vh;overflow-y:auto;padding-right:4px;margin-bottom:14px;"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <span style="font-size:13px;font-weight:800;">Объекты портфолио (и фото в их галерее)</span>
+          <button type="button" class="btn btn-dark btn-sm" id="adm-add-project">+ Добавить объект</button>
+        </div>
+        <div id="adm-portfolio-list" style="display:flex;flex-direction:column;gap:10px;max-height:30vh;overflow-y:auto;padding-right:4px;"></div>
+      </div>
+
+      <!-- Вкладка 3: Тарифы и FAQ -->
+      <div class="admin-pane" id="apane-tariffs">
+        <div class="adm-hint">Цены за м² сразу обновляют и карточки тарифов, и расчёт в онлайн-калькуляторе.</div>
+        <div id="adm-tariffs-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <span style="font-size:13px;font-weight:800;">Вопросы и ответы (FAQ)</span>
+          <button type="button" class="btn btn-dark btn-sm" id="adm-add-faq">+ Добавить вопрос</button>
+        </div>
+        <div id="adm-faq-list" style="display:flex;flex-direction:column;gap:8px;max-height:28vh;overflow-y:auto;padding-right:4px;"></div>
+      </div>
+
+      <!-- Вкладка 3.4: Настройки Калькулятора -->
+      <div class="admin-pane" id="apane-calculator">
+        <div class="adm-hint">
+          Здесь настраивается <strong>калькулятор сметы</strong>: диапазон площади, цены дополнительных опций, коэффициенты типов объектов и названия кнопок. Ставки тарифов (₽/м²) берутся из вкладки «Цены и FAQ».
+        </div>
         <div class="admin-grid-2">
-          <div class="form-field"><label>Ваш домен (пример: https://inovikova.com)</label><input id="adm-domain" class="form-input" /></div>
+          <div class="form-field"><label>Площадь по умолчанию (м²)</label><input type="number" id="adm-calc-def-area" class="form-input" /></div>
+          <div class="form-field"><label>Диапазон ползунка: Мин. / Макс. (м²)</label><div style="display:flex;gap:8px;"><input type="number" id="adm-calc-min-area" class="form-input" placeholder="20" /><input type="number" id="adm-calc-max-area" class="form-input" placeholder="350" /></div></div>
+          <div class="form-field"><label>Авторский надзор (₽/м²)</label><input type="number" id="adm-calc-sup" class="form-input" /></div>
+          <div class="form-field"><label>Согласование БТИ (фиксировано ₽)</label><input type="number" id="adm-calc-bti" class="form-input" /></div>
+          <div class="form-field"><label>Коэффициент «Коттедж / дом» (например 1)</label><input type="number" step="0.01" id="adm-calc-house" class="form-input" /></div>
+          <div class="form-field"><label>Коэффициент «Офис / коммерция» (например 1.05)</label><input type="number" step="0.01" id="adm-calc-office" class="form-input" /></div>
+        </div>
+        <div style="padding-top:10px;border-top:1px solid var(--border);margin-top:4px;">
+          <strong style="font-size:12.5px;display:block;margin-bottom:8px;">Подписи типов объектов и доп. опций</strong>
+          <div class="admin-grid-2">
+            <div class="form-field"><label>Объект 1</label><input id="adm-calc-flat-lbl" class="form-input" /></div>
+            <div class="form-field"><label>Объект 2</label><input id="adm-calc-house-lbl" class="form-input" /></div>
+            <div class="form-field"><label>Объект 3</label><input id="adm-calc-office-lbl" class="form-input" /></div>
+            <div class="form-field"><label>Опция «Ремонт»</label><input id="adm-calc-rep-lbl" class="form-input" /></div>
+            <div class="form-field"><label>Опция «Мебель»</label><input id="adm-calc-furn-lbl" class="form-input" /></div>
+            <div class="form-field"><label>Опция «Шторы/текстиль»</label><input id="adm-calc-curt-lbl" class="form-input" /></div>
+            <div class="form-field"><label>Опция «Авторский надзор»</label><input id="adm-calc-sup-lbl" class="form-input" /></div>
+            <div class="form-field"><label>Опция «БТИ»</label><input id="adm-calc-bti-lbl" class="form-input" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка 3.5: Настройки Квиза -->
+      <div class="admin-pane" id="apane-quiz">
+        <div class="adm-hint">
+          Здесь настраиваются <strong>параметры пересчёта квиза</strong>, вопросы, цены карточек первого шага и варианты ответов. После прохождения квиза клиент сразу видит расчёт по этим параметрам.
+        </div>
+        <div class="admin-grid-2" style="margin-bottom:8px;">
+          <div class="form-field"><label>Площадь по умолчанию (м², если не введено число)</label><input type="number" id="adm-quiz-def-area" class="form-input" /></div>
+          <div style="display:flex;align-items:center;margin-bottom:10px;">
+            <label class="calc-check" style="width:100%;"><input type="checkbox" id="adm-quiz-show-est" /> Показывать расчёт бюджета в конце квиза</label>
+          </div>
+          <div class="form-field"><label>Ориентир капитального ремонта (₽/м², 0 = не считать)</label><input type="number" id="adm-quiz-rep-full" class="form-input" /></div>
+          <div class="form-field"><label>Ориентир косметического ремонта (₽/м², 0 = не считать)</label><input type="number" id="adm-quiz-rep-cosm" class="form-input" /></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <span style="font-size:13px;font-weight:800;">Вопросы и варианты квиза</span>
+          <button type="button" class="btn btn-dark btn-sm" id="adm-add-qstep">+ Добавить шаг квиза</button>
+        </div>
+        <div id="adm-quiz-steps" style="display:flex;flex-direction:column;gap:8px;max-height:40vh;overflow-y:auto;padding-right:4px;"></div>
+      </div>
+
+      <!-- Вкладка 4: SEO, Домен, Яндекс.Метрика и VK Пиксель -->
+      <div class="admin-pane" id="apane-seo">
+        <div class="adm-hint">
+          <strong>Яндекс.Метрика:</strong> впишите только цифры ID счётчика — сайт автоматически подключит Вебвизор и будет отправлять цели: <code>lead_submit</code> (заявка), <code>calc_submit</code> (калькулятор), <code>quiz_complete</code> (квиз), <code>phone_click</code> (телефон), <code>messenger_click</code> (мессенджер).
+        </div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Ваш домен (без / на конце, например https://site.ru)</label><input id="adm-domain" class="form-input" /></div>
           <div class="form-field"><label>ID счётчика Яндекс.Метрики (только цифры)</label><input id="adm-metrika-id" class="form-input" placeholder="Например, 98765432" /></div>
-          <div class="form-field"><label>ID пикселя VK Реклама (Top.Mail.Ru, опционально)</label><input id="adm-vk-pixel" class="form-input" placeholder="Например, 3541200" /></div>
-          <div class="form-field"><label>OG Image (URL обложки для соцсетей)</label><input id="adm-og-img" class="form-input" /></div>
+          <div class="form-field"><label>ID пикселя VK Реклама (Top.Mail.Ru)</label><input id="adm-vk-pixel" class="form-input" placeholder="Например, 3541200" /></div>
+          <div class="form-field"><label>OG Image (абсолютный URL https://...)</label><input id="adm-og-img" class="form-input" /></div>
         </div>
         <div class="form-field">
           <label>SEO Title (рекомендация: 55–75 символов) — сейчас: <span id="adm-title-len">0</span> симв.</label>
@@ -2046,7 +2140,7 @@
         </div>
         <div class="form-field"><label>Open Graph Description</label><input id="adm-og-desc" class="form-input" /></div>
         <div style="padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
-          <span style="font-size:12px;color:var(--ink-muted);">Скачать файлы с вашим новым доменом и реквизитами:</span>
+          <span style="font-size:12px;color:var(--ink-muted);">Скачать файлы под ваш новый домен:</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline btn-sm" id="adm-dl-robots">robots.txt</button>
             <button type="button" class="btn btn-outline btn-sm" id="adm-dl-sitemap">sitemap.xml</button>
@@ -2056,78 +2150,154 @@
         </div>
       </div>
 
-      <!-- Вкладка 3: Тарифы -->
-      <div class="admin-pane" id="apane-tariffs">
-        <div id="adm-tariffs-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-      </div>
-
-      <!-- Вкладка 4: Портфолио -->
-      <div class="admin-pane" id="apane-portfolio">
-        <div style="padding:9px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--ink-muted);margin-bottom:10px;">
-          Укажите URL, путь на сервере (<code>images/photo.jpg</code>) или нажмите «Загрузить с ПК» — фото сожмётся, а сетка сохранит ровные пропорции.
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
-          <span style="font-size:13px;font-weight:700;">Объекты портфолио</span>
-          <button type="button" class="btn btn-dark btn-sm" id="adm-add-project">+ Добавить объект</button>
-        </div>
-        <div id="adm-portfolio-list" style="display:flex;flex-direction:column;gap:10px;max-height:40vh;overflow-y:auto;padding-right:4px;"></div>
-      </div>
-
-      <!-- Вкладка 5: Все каналы приёма заявок (РФ + мир) -->
+      <!-- Вкладка 5: Приём заявок, Яндекс/Mail.ru Почта и Сервер -->
       <div class="admin-pane" id="apane-integrations">
-        <div class="admin-grid-2">
-          <div class="form-field"><label>URL страницы «Спасибо» (thanks.html или свой)</label><input id="adm-thanks-url" class="form-input" /></div>
-          <div class="form-field"><label>Собственный PHP-обработчик (send.php — Почта + ВК + TG)</label><input id="adm-php-url" class="form-input" placeholder="send.php" /></div>
-          <div class="form-field"><label>Email без сервера (FormSubmit.co)</label><input id="adm-formsubmit-email" class="form-input" /></div>
-          <div class="form-field"><label>Web3Forms Access Key (запасной Email)</label><input id="adm-web3forms-key" class="form-input" placeholder="опционально" /></div>
-          <div class="form-field"><label>EmailJS (Service ID / Template ID / Public Key через |)</label><input id="adm-emailjs" class="form-input" placeholder="service_xxx|template_xxx|public_xxx" /></div>
-          <div class="form-field"><label>Google Таблицы (Apps Script Web App URL)</label><input id="adm-gsheet" class="form-input" placeholder="https://script.google.com/macros/s/.../exec" /></div>
-          <div class="form-field"><label>Webhook URL (ВК через Albato/Senler, Битрикс24, amoCRM, PL)</label><input id="adm-webhook" class="form-input" placeholder="https://..." /></div>
-          <div class="form-field"><label>VK Peer / User ID (для отправки в ВК через send.php)</label><input id="adm-vk-peer" class="form-input" placeholder="например, 123456789" /></div>
-          <div class="form-field"><label>Telegram Bot Token</label><input id="adm-tg-token" class="form-input" placeholder="123456:ABC..." /></div>
-          <div class="form-field"><label>Telegram Chat ID</label><input id="adm-tg-chat" class="form-input" placeholder="-1001234567890" /></div>
+        <div class="adm-hint">
+          <strong>Доставка на Яндекс.Почту / Mail.ru (через <code>send.php</code>):</strong> самый надёжный способ для РФ — включить <code>send.php</code> и заполнить ниже блок <code>config.secret.php</code> с SMTP-доступом Яндекса или Mail.ru. Пока сервер не подключён, тестовые заявки автоматически сохраняются во вкладку <strong>«Внутренняя CRM»</strong> (при включённой галочке тестового режима).
         </div>
-        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
-          <div class="form-field" style="flex:1;min-width:min(240px,100%);margin-bottom:0;"><label>Текст уведомления после отправки (если без редиректа)</label><input id="adm-success-msg" class="form-input" /></div>
+        <div class="admin-grid-2">
+          <div class="form-field">
+            <label class="calc-check" style="margin-bottom:6px;"><input type="checkbox" id="adm-use-php" /> Включить серверный обработчик (send.php)</label>
+            <input id="adm-php-url" class="form-input" placeholder="send.php" />
+          </div>
+          <div class="form-field">
+            <label class="calc-check" style="margin-bottom:6px;"><input type="checkbox" id="adm-test-crm-fallback" /> Тестовый режим без сервера: сохранять заявки во внутреннюю CRM</label>
+            <span style="font-size:11px;color:var(--ink-muted);display:block;line-height:1.35;">Для тестов до переноса на Timeweb. После настройки боевого сервера снимите галочку, чтобы посетители видели ошибку при сбое почты.</span>
+          </div>
+          <div class="form-field">
+            <label class="calc-check" style="margin-bottom:6px;"><input type="checkbox" id="adm-use-webhook" /> Включить Webhook / CRM (Битрикс24, amoCRM, Albato)</label>
+            <input id="adm-webhook" class="form-input" placeholder="https://..." />
+          </div>
+          <div class="form-field">
+            <label class="calc-check" style="margin-bottom:6px;"><input type="checkbox" id="adm-use-gsheet" /> Включить Google Таблицы (Apps Script)</label>
+            <input id="adm-gsheet" class="form-input" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="form-field">
+            <label class="calc-check" style="margin-bottom:6px;"><input type="checkbox" id="adm-use-formsubmit" /> Включить FormSubmit.co (Email для статики)</label>
+            <input id="adm-formsubmit-email" class="form-input" placeholder="активируется по ссылке из письма" />
+          </div>
+          <div class="form-field">
+            <label class="calc-check" style="margin-bottom:6px;"><input type="checkbox" id="adm-use-web3forms" /> Включить Web3Forms (запасной Email)</label>
+            <input id="adm-web3forms-key" class="form-input" placeholder="Access Key" />
+          </div>
+          <div class="form-field">
+            <label class="calc-check" style="margin-bottom:6px;"><input type="checkbox" id="adm-use-emailjs" /> Включить EmailJS (Service|Template|PublicKey)</label>
+            <input id="adm-emailjs" class="form-input" placeholder="service_xxx|template_xxx|public_xxx" />
+          </div>
+          <div class="form-field"><label>Страница «Спасибо» (thanks.html или пусто для модалки)</label><input id="adm-thanks-url" class="form-input" /></div>
+          <div class="form-field" style="grid-column:1 / -1;"><label>Текст уведомления (если без редиректа)</label><input id="adm-success-msg" class="form-input" /></div>
+        </div>
+        <div id="adm-dup-warn" class="adm-hint warn" style="display:none;"></div>
+
+        <div style="padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);margin-bottom:10px;">
+          <strong style="font-size:12.5px;display:block;margin-bottom:4px;">Настройка Яндекс.Почты / Mail.ru и мессенджеров (<code>config.secret.php</code> для <code>send.php</code>)</strong>
+          <span style="font-size:11.5px;color:var(--ink-muted);display:block;margin-bottom:8px;">Пароли и токены НЕ сохраняются в <code>index.html</code>. Для Яндекса/Mail.ru используйте <strong>пароль приложения</strong> (не основной пароль ящика), скачайте <code>config.secret.php</code> и положите рядом с <code>send.php</code>.</span>
+          <div class="admin-grid-2">
+            <div class="form-field"><label>Почтовый сервис (быстрый пресет SMTP)</label>
+              <select id="adm-sec-smtp-preset" class="form-input">
+                <option value="yandex">Яндекс.Почта (ssl://smtp.yandex.ru : 465)</option>
+                <option value="mailru">Mail.ru / Inbox / List (ssl://smtp.mail.ru : 465)</option>
+                <option value="none">Без SMTP (обычный PHP mail на хостинге)</option>
+                <option value="custom">Свой SMTP-сервер</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Куда доставлять заявки ($TO_EMAIL)</label><input id="adm-sec-email" class="form-input" value="inovikova.design@yandex.ru" /></div>
+            <div class="form-field"><label>SMTP-сервер ($SMTP_HOST)</label><input id="adm-sec-smtp-host" class="form-input" value="ssl://smtp.yandex.ru" /></div>
+            <div class="form-field"><label>SMTP-порт ($SMTP_PORT)</label><input type="number" id="adm-sec-smtp-port" class="form-input" value="465" /></div>
+            <div class="form-field"><label>Почта-отправитель для входа в SMTP ($SMTP_USER)</label><input id="adm-sec-smtp-user" class="form-input" placeholder="inovikova.design@yandex.ru" /></div>
+            <div class="form-field"><label>Пароль приложения Яндекс / Mail.ru ($SMTP_PASS)</label><input id="adm-sec-smtp-pass" type="password" class="form-input" autocomplete="off" placeholder="Пароль приложения (для писем без спама)" /></div>
+            <div class="form-field"><label>Telegram Bot Token ($TG_BOT_TOKEN, опц.)</label><input id="adm-sec-tg-token" type="password" class="form-input" autocomplete="off" /></div>
+            <div class="form-field"><label>Telegram Chat ID ($TG_CHAT_ID, опц.)</label><input id="adm-sec-tg-chat" class="form-input" placeholder="-1001234567890" /></div>
+            <div class="form-field"><label>VK Group Token ($VK_GROUP_TOKEN, опц.)</label><input id="adm-sec-vk-token" type="password" class="form-input" autocomplete="off" /></div>
+            <div class="form-field"><label>VK Peer / User ID ($VK_PEER_ID, опц.)</label><input id="adm-sec-vk-peer" class="form-input" placeholder="123456789" /></div>
+            <div class="form-field" style="grid-column:1 / -1;"><label>Серверный Webhook CRM ($SERVER_WEBHOOK_URL, опц.)</label><input id="adm-sec-webhook" class="form-input" placeholder="https://...bitrix24.ru/rest/.../crm.lead.add.json" /></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="adm-dl-secret">Скачать config.secret.php</button>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-check-server">Проверить сервер (send.php)</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <button type="button" class="btn btn-dark btn-sm" id="adm-test-lead">Отправить тестовую заявку</button>
+          <span style="font-size:11.5px;color:var(--ink-muted);">На PHP-сервере резервная копия всех заявок пишется в защищённый <code>data/leads.jsonl</code>.</span>
         </div>
         <div id="adm-test-status" class="form-status" style="margin-top:8px;"></div>
       </div>
 
-      <!-- Вкладка 6: Журнал заявок -->
-      <div class="admin-pane" id="apane-leads">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span style="font-size:12.5px;color:var(--ink-muted);">Сохранено локально в вашем браузере</span>
-          <button type="button" class="btn btn-outline btn-sm" id="adm-clear-leads">Очистить журнал</button>
+      <!-- Вкладка 5.5: Внутренняя CRM -->
+      <div class="admin-pane" id="apane-crm">
+        <div class="adm-hint">
+          <strong>Журнал заявок (Внутренняя CRM этого браузера):</strong> удобно для проверки форм и квиза до подключения почтового сервера. Внимание: журнал <code>localStorage</code> хранится локально в браузере (не общая база посетителей); при работе сайта на хостинге все заявки клиентов приходят на Яндекс.Почту и пишутся в серверный файл <code>data/leads.jsonl</code> — его можно загрузить сюда кнопкой ниже.
         </div>
-        <div id="adm-leads-table" style="display:flex;flex-direction:column;gap:8px;max-height:40vh;overflow-y:auto;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="adm-crm-filter" class="form-input" style="width:auto;padding:6px 10px;font-size:12px;">
+              <option value="all">Все статусы</option>
+              <option value="Новая">Новая</option>
+              <option value="В работе">В работе</option>
+              <option value="Договор">Договор</option>
+              <option value="Архив">Архив</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-crm-export">Скачать CSV (Excel)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-crm-import-btn">Загрузить data/leads.jsonl</button>
+            <input type="file" id="adm-crm-import-file" accept=".jsonl,.txt,.json" style="display:none;" />
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-crm-clear">Очистить список</button>
+        </div>
+        <div id="adm-crm-list" style="display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding-right:4px;"></div>
+      </div>
+
+      <!-- Вкладка 6: Доступ и Площадки -->
+      <div class="admin-pane" id="apane-access">
+        <div class="adm-hint">
+          <strong>Смена пароля администратора:</strong> в коде сайта хранится только SHA-256 хеш с солью (не открытый пароль). Задайте свой логин и пароль, затем нажмите «Скачать готовый index.html».
+        </div>
+        <div class="admin-grid-2" style="margin-bottom:12px;">
+          <div class="form-field"><label>Новый логин (оставьте пустым, чтобы не менять)</label><input id="adm-new-login" class="form-input" autocomplete="off" /></div>
+          <div class="form-field"><label>Новый пароль (оставьте пустым, чтобы не менять)</label><input id="adm-new-pass" type="password" class="form-input" autocomplete="new-password" /></div>
+        </div>
+        <div class="adm-hint">
+          <strong>Краткая памятка по площадкам:</strong><br/>
+          • <strong>Timeweb / PHP-хостинг:</strong> загрузите все файлы в <code>public_html</code>; работают <code>send.php</code>, <code>/admin</code>, <code>.htaccess</code> и <code>404.html</code>.<br/>
+          • <strong>GitHub Pages:</strong> загрузите файлы в корень (включая <code>.nojekyll</code> и папку <code>admin/</code>). <code>send.php</code> не выполняется — выберите Webhook или FormSubmit.<br/>
+          • <strong>Tilda (T123) / Platforma LP:</strong> вставьте код скачанного <code>index.html</code> в HTML-блок. Метатеги, <code>privacy.html</code> и приём заявок подключите в настройках платформы (или разрешите CORS в <code>send.php</code>).
+        </div>
       </div>
 
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="adm-apply">Применить и сохранить</button>
+          <button type="button" class="btn btn-primary btn-sm" id="adm-apply">Применить</button>
           <button type="button" class="btn btn-dark btn-sm" id="adm-export-html">Скачать готовый index.html</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-copy-config">Копировать JSON</button>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="adm-reset">Сбросить</button>
+        <button type="button" class="btn btn-outline btn-sm" id="adm-reset">Сбросить черновик</button>
       </div>
     </div>
   </div>
 
   <!-- =========================================================================
        4. КОНФИГУРАЦИЯ САЙТА И СКРИПТЫ
-       Все тексты, цены, контакты, SEO-теги, ID Метрики, пути к фото и
-       настройки приёма заявок находятся между CONFIG_START ... CONFIG_END.
+       Все тексты, цены, контакты, SEO-теги, ID Метрики и пути к фото находятся
+       между CONFIG_START ... CONFIG_END. Секреты (токены TG/ВК) — только в send.php.
        ========================================================================= -->
   <script>
   'use strict';
 
   /*CONFIG_START*/
   window.DEFAULT_SITE_CONFIG = {
+    adminAuth: {
+      salt: 'shtrih_adm_2026',
+      loginHashes: [
+        'd2b113fd9f4b1077a78655fd5ca1b30b21efc0b39b8e2a96159cbb14cf92e46c',
+        '64c25f140d49959e607b82180b189c2d8d6073b99e2df034ccd7a960eeb4c5d2'
+      ],
+      passHash: 'd2b113fd9f4b1077a78655fd5ca1b30b21efc0b39b8e2a96159cbb14cf92e46c'
+    },
     brand: {
       name: 'ШТРИХ ИНТЕРЬЕР',
       sub: 'Дизайн · Ремонт · Комплектация',
-      logo: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/c84b84e13ff0e233377dbcfdf86a0c3d.png',
+      logo: 'images/logo.png',
       heroBadge: 'Москва, МО и проекты по РФ · Экспострой, Нахимовский пр-т',
       h1: 'Авторский дизайн интерьера, ремонт и комплектация в Москве',
       heroDesc: 'Продумываем планировку, рабочие чертежи, 3D-визуализацию и бюджет до старта стройки. Собственное мебельное производство, пошив штор и проверенные строительные бригады — старт ремонта уже через 4 недели.',
@@ -2136,7 +2306,7 @@
       realizedCount: '164',
       founderName: 'Ирина Новикова',
       founderRole: 'Руководитель студии · Член Союза Дизайнеров России',
-      founderPhoto: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/eb45365992174d6f61b2fcfc8f452d9b.jpg',
+      founderPhoto: 'images/irina-novikova.jpg',
       founderBio: 'Практикующий дизайнер с опытом более 9 лет. В моей команде — опытные визуализаторы, чертёжники, строительные бригады и комплектаторы, с которыми мы реализовали свыше 164 объектов.'
     },
     seo: {
@@ -2164,29 +2334,77 @@
     },
     integrations: {
       thanksUrl: 'thanks.html',
-      phpEndpoint: '',
-      formSubmitEmail: 'inovikova.design@yandex.ru',
-      web3formsKey: '',
-      emailjsCreds: '',
-      googleScriptUrl: '',
+      usePhp: true,
+      phpEndpoint: 'send.php',
+      testCrmFallback: true,
+      useWebhook: false,
       webhookUrl: '',
-      telegramBotToken: '',
-      telegramChatId: '',
-      vkPeerId: '',
+      useGoogleSheet: false,
+      googleScriptUrl: '',
+      useFormSubmit: false,
+      formSubmitEmail: '',
+      useWeb3Forms: false,
+      web3formsKey: '',
+      useEmailJS: false,
+      emailjsCreds: '',
       successMessage: 'Заявка принята! Ирина Новикова свяжется с вами в ближайшее рабочее время и подготовит расчёт.'
+    },
+    calculator: {
+      defaultArea: 65,
+      minArea: 20,
+      maxArea: 350,
+      supervisionPerM2: 600,
+      btiPrice: 45000,
+      houseMult: 1,
+      officeMult: 1.05,
+      flatLabel: 'Квартира',
+      houseLabel: 'Коттедж / дом',
+      officeLabel: 'Офис / коммерция',
+      repairLabel: 'Ремонт с нашими бригадами',
+      furnitureLabel: 'Кухня / мебель нашего цеха',
+      curtainsLabel: 'Пошив штор и текстиль',
+      supervisionLabel: 'Авторский надзор',
+      btiLabel: 'Согласование в БТИ'
+    },
+    quiz: {
+      showEstimate: true,
+      defaultArea: 65,
+      repairRates: {
+        full: 18000,
+        cosmetic: 7500
+      },
+      steps: [
+        {
+          key: 'projectType',
+          title: '1. Какой формат проекта вам подходит?',
+          type: 'cards',
+          options: [
+            { label: 'Экспресс-проект с ремонтом', sub: '2 500 ₽/м² · старт за 2–3 недели', pricePerM2: 2500, tariffId: 'express', img: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/cd49407a610d3445e112b604da11351d.png' },
+            { label: 'Полный дизайн-проект + 3D', sub: '5 000 ₽/м² · чертежи и комплектация', pricePerM2: 5000, tariffId: 'full', img: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/308dd36af7d145a870c305f1758c4cbe.png' },
+            { label: 'Индивидуальный расчёт', sub: 'от 2 500 ₽/м² · дома и отдельные зоны', pricePerM2: 2500, tariffId: 'custom', img: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/22e7f2cb32565256e0775a471a695d9f.png' }
+          ]
+        },
+        { key: 'objectType', title: '2. Какой у вас тип объекта?', type: 'pills', options: ['Квартира', 'Коттедж / дом', 'Офис / коммерция'] },
+        { key: 'housingState', title: '3. Состояние помещения сегодня?', type: 'pills', options: ['Новостройка (бетон / white box)', 'Вторичный жилой фонд', 'Старый жилой фонд'] },
+        { key: 'area', title: '4. Укажите ориентировочную площадь (м²)', type: 'input', placeholder: 'Например, 72 м²' },
+        { key: 'location', title: '5. Город, район или название ЖК', type: 'input', placeholder: 'Например, Москва, ЖК Sidney City' },
+        { key: 'repairType', title: '6. Какой ремонт планируете?', type: 'pills', options: ['Капитальный под ключ', 'Косметический', 'Только дизайн-проект'] },
+        { key: 'style', title: '7. Какая стилистика ближе?', type: 'pills', options: ['Современный', 'Минимализм', 'Неоклассика', 'Ар-деко', 'Скандинавский', 'В процессе выбора'] },
+        { key: 'timeline', title: '8. Когда планируете старт работ?', type: 'pills', options: ['В ближайшие 2 недели', 'В течение 1–2 месяцев', 'Пока прицениваюсь'] }
+      ]
     },
     heroSlides: [
       { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/cd49407a610d3445e112b604da11351d.png', caption: 'Современная гостиная с продуманными сценариями света' },
       { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/308dd36af7d145a870c305f1758c4cbe.png', caption: 'Кухня-гостиная с мебелью собственного производства' },
-      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/22e7f2cb32565256e0775a471a695d9f.png', caption: 'Спальня в нейтральной палитре и пошив штор под заказ' },
-      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/87f015e18bcceeb5e9d73b7b5fab3032.png', caption: 'Архитектурное зонирование и встроенное хранение' },
-      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/cf6bc50219f7748ddc813ca8774d802d.png', caption: 'Санузел с развёртками плитки и скрытыми коммуникациями' },
-      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/b70e7b62b236bf3859473a07cac0d12c.jpg', caption: 'Реализованный проект в Москве — точное попадание в смету' },
+      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/22e7f2cb32565256e0775a471a695d9f.png', caption: 'Гостиная с ТВ-зоной в мраморе, витриной и портьерами' },
+      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/87f015e18bcceeb5e9d73b7b5fab3032.png', caption: 'Спальня в нейтральной палитре с акцентными линиями' },
+      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/cf6bc50219f7748ddc813ca8774d802d.png', caption: 'Кухня-столовая с рифлёными фасадами и обеденной группой' },
+      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/b70e7b62b236bf3859473a07cac0d12c.jpg', caption: 'Спальня с декоративной фреской и рабочей зоной' },
       { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/9d87dd9e4226a56a247229ac1a4125d0.png', caption: 'Обеденная зона и корпусная мебель по чертежам' },
-      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/62e4ebf66d09f0beed1c87bef4a02477.png', caption: 'Индивидуальные решения для детских комнат' },
-      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/07929f0afd0fdfa4aeff1fde275f0c27.jpg', caption: 'Представительский кабинет и коммерческие интерьеры' },
-      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/d6f108312cdb66a1bab163b04665d559.png', caption: 'Баланс натуральных фактур и мягкого освещения' },
-      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/e0cdf108668131e925962f3d966489a8.jpg', caption: 'Готовая реализация квартиры под ключ' }
+      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/62e4ebf66d09f0beed1c87bef4a02477.png', caption: 'Минималистичная кухня с островом и цветовыми акцентами' },
+      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/07929f0afd0fdfa4aeff1fde275f0c27.jpg', caption: 'Гостиная-столовая с дизайнерским светом и бархатной мебелью' },
+      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/d6f108312cdb66a1bab163b04665d559.png', caption: 'Архитектурное зонирование гостиной и сценарии освещения' },
+      { url: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/e0cdf108668131e925962f3d966489a8.jpg', caption: 'Уютная зона отдыха с фреской, стеллажом и текстилем' }
     ],
     deliverables: [
       'Обмерный план помещения',
@@ -2509,9 +2727,14 @@
   /*CONFIG_END*/
 
   var PRISTINE_DOC_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-  var STORAGE_KEY = 'shtrih_site_config_v3';
-  var LEADS_KEY = 'shtrih_leads_v3';
-  var AUTH_SESSION_KEY = 'shtrih_admin_authed';
+  var STORAGE_KEY = 'shtrih_site_config_v4';
+  var AUTH_SESSION_KEY = 'shtrih_admin_authed_v4';
+  var CRM_KEY = 'shtrih_crm_leads_v4';
+
+  // Убираем хвост /index.html из адресной строки на веб-хостинге (GitHub Pages и др.)
+  if (location.protocol.indexOf('http') === 0 && /\/index\.html$/i.test(location.pathname) && window.history && history.replaceState) {
+    history.replaceState(null, '', location.pathname.replace(/\/index\.html$/i, '/') + location.search + location.hash);
+  }
 
   function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
 
@@ -2521,13 +2744,72 @@
       var saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         var parsed = JSON.parse(saved);
-        if (parsed && parsed.brand && parsed.seo && parsed.tariffs && parsed.portfolio) return parsed;
+        if (parsed && parsed.brand && parsed.seo && parsed.tariffs && parsed.portfolio) {
+          parsed.integrations = Object.assign({}, base.integrations, parsed.integrations || {});
+          parsed.calculator = Object.assign({}, base.calculator, parsed.calculator || {});
+          parsed.quiz = Object.assign({}, base.quiz, parsed.quiz || {});
+          if (!parsed.quiz.repairRates) parsed.quiz.repairRates = base.quiz.repairRates;
+          if (!Array.isArray(parsed.quiz.steps) || !parsed.quiz.steps.length) parsed.quiz.steps = base.quiz.steps;
+          return parsed;
+        }
       }
     } catch (e) {}
     return base;
   }
 
   var CFG = loadConfig();
+  var PAGE_LOADED_AT = Date.now();
+
+  function sha256Hex(ascii) {
+    function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var maxWord = Math.pow(2, 32), i, j, result = '';
+    var words = [], asciiBitLength = ascii.length * 8;
+    var hash = [], k = [], primeCounter = 0, isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii.length % 64 - 56) ascii += '\x00';
+    for (i = 0; i < ascii.length; i++) {
+      j = ascii.charCodeAt(i);
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = ((asciiBitLength / maxWord) | 0);
+    words[words.length] = (asciiBitLength);
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+          (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function utf8ToBytesStr(str) {
+    return unescape(encodeURIComponent(str));
+  }
+
+  function hashCredential(salt, val) {
+    return sha256Hex(utf8ToBytesStr(String(salt || '') + ':' + String(val || '')));
+  }
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -2589,7 +2871,7 @@
   }
 
   // =========================================================================
-  // МОДАЛКИ, СКРЫТЫЙ ВХОД В АДМИНКУ (ЛОГИН/ПАРОЛЬ: Admin2026) И МОБИЛЬНОЕ МЕНЮ
+  // МОДАЛЬНЫЕ ОКНА И МОБИЛЬНОЕ МЕНЮ
   // =========================================================================
   function openModal(id) {
     var el = document.getElementById(id);
@@ -2633,7 +2915,12 @@
     var login = document.getElementById('auth-login').value.trim();
     var pass = document.getElementById('auth-pass').value;
     var err = document.getElementById('auth-err');
-    if ((login === 'Admin2026' || login === 'admin') && pass === 'Admin2026') {
+    var auth = CFG.adminAuth || {};
+    var salt = auth.salt || 'shtrih_adm_2026';
+    var loginH = hashCredential(salt, login);
+    var passH = hashCredential(salt, pass);
+    var validLogins = Array.isArray(auth.loginHashes) ? auth.loginHashes : [];
+    if (validLogins.indexOf(loginH) !== -1 && passH === auth.passHash) {
       sessionStorage.setItem(AUTH_SESSION_KEY, '1');
       closeAllModals();
       openAdminPanel();
@@ -2739,6 +3026,12 @@
   document.getElementById('hero-prev').addEventListener('click', function () { heroIdx--; renderHeroSlide(); });
   document.getElementById('hero-next').addEventListener('click', function () { heroIdx++; renderHeroSlide(); });
 
+  function resolveUrl(domain, pathOrUrl) {
+    if (!pathOrUrl) return '';
+    if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+    return normalizeDomain(domain) + '/' + pathOrUrl.replace(/^\/+/, '');
+  }
+
   function buildSchemaJson(domain) {
     var d = normalizeDomain(domain) + '/';
     return JSON.stringify({
@@ -2749,8 +3042,8 @@
           '@id': d + '#organization',
           'name': CFG.brand.name + ' — студия дизайна ' + CFG.brand.founderName,
           'url': d,
-          'logo': CFG.brand.logo,
-          'image': CFG.brand.founderPhoto,
+          'logo': resolveUrl(domain, CFG.brand.logo),
+          'image': resolveUrl(domain, CFG.brand.founderPhoto),
           'telephone': CFG.contacts.phoneDisplay,
           'email': CFG.contacts.email,
           'priceRange': '2500-5000 RUB/m2',
@@ -2857,6 +3150,47 @@
     document.getElementById('ftr-brand').textContent = b.name;
     document.getElementById('ftr-legal').textContent = c.legal;
     document.getElementById('ftr-copy').textContent = c.copyright;
+
+    var calcCfg = CFG.calculator || {};
+    var minA = Math.max(1, Number(calcCfg.minArea || 20));
+    var maxA = Math.max(minA + 10, Number(calcCfg.maxArea || 350));
+    var rangeEl = document.getElementById('calc-area');
+    if (rangeEl) {
+      rangeEl.min = String(minA);
+      rangeEl.max = String(maxA);
+      if (calcState.area < minA || calcState.area > maxA) {
+        calcState.area = Math.min(maxA, Math.max(minA, Number(calcCfg.defaultArea || 65)));
+      }
+      rangeEl.value = String(calcState.area);
+    }
+    var pFlat = document.getElementById('calc-pill-flat');
+    var pHouse = document.getElementById('calc-pill-house');
+    var pOffice = document.getElementById('calc-pill-office');
+    if (pFlat && calcCfg.flatLabel) pFlat.textContent = calcCfg.flatLabel;
+    if (pHouse) {
+      if (calcCfg.houseLabel) pHouse.textContent = calcCfg.houseLabel;
+      pHouse.dataset.mult = String(calcCfg.houseMult != null ? calcCfg.houseMult : 1);
+    }
+    if (pOffice) {
+      if (calcCfg.officeLabel) pOffice.textContent = calcCfg.officeLabel;
+      pOffice.dataset.mult = String(calcCfg.officeMult != null ? calcCfg.officeMult : 1.05);
+    }
+    var activeObjBtn = document.querySelector('#calc-obj-type .calc-pill.active');
+    if (activeObjBtn) {
+      calcState.objMult = Number(activeObjBtn.dataset.mult || 1);
+      calcState.objLabel = activeObjBtn.textContent;
+    }
+    var lblMap = [
+      ['lbl-opt-repair', calcCfg.repairLabel || 'Ремонт с нашими бригадами'],
+      ['lbl-opt-furniture', calcCfg.furnitureLabel || 'Кухня / мебель нашего цеха'],
+      ['lbl-opt-curtains', calcCfg.curtainsLabel || 'Пошив штор и текстиль'],
+      ['lbl-opt-supervision', calcCfg.supervisionLabel || 'Авторский надзор'],
+      ['lbl-opt-bti', calcCfg.btiLabel || 'Согласование в БТИ']
+    ];
+    lblMap.forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el) el.textContent = pair[1];
+    });
   }
 
   // =========================================================================
@@ -2984,7 +3318,7 @@
   // =========================================================================
   // ТАРИФЫ И КАЛЬКУЛЯТОР
   // =========================================================================
-  var calcState = { objMult: 1, objLabel: 'Квартира', tariffIdx: 1, area: 65 };
+  var calcState = { objMult: 1, objLabel: (CFG.calculator && CFG.calculator.flatLabel) || 'Квартира', tariffIdx: 1, area: Number((CFG.calculator && CFG.calculator.defaultArea) || 65) };
 
   function renderTariffs() {
     var grid = document.getElementById('tariffs-grid');
@@ -3050,15 +3384,26 @@
   }
 
   function updateCalculator() {
+    var calcCfg = CFG.calculator || { supervisionPerM2: 600, btiPrice: 45000, houseMult: 1, officeMult: 1.05 };
+    var multMap = { flat: 1, house: Number(calcCfg.houseMult != null ? calcCfg.houseMult : 1), office: Number(calcCfg.officeMult != null ? calcCfg.officeMult : 1.05) };
+    document.querySelectorAll('#calc-obj-type .calc-pill').forEach(function (b) {
+      var k = b.dataset.val;
+      if (k && multMap[k] != null) b.dataset.mult = String(multMap[k]);
+      if (b.classList.contains('active')) {
+        calcState.objMult = Number(b.dataset.mult || 1);
+        calcState.objLabel = b.textContent;
+      }
+    });
+
     var t = (CFG.tariffs || [])[calcState.tariffIdx] || CFG.tariffs[0];
     var area = calcState.area;
     var base = area * t.pricePerM2 * calcState.objMult;
     var addons = [];
-    if (document.getElementById('opt-repair').checked) addons.push('ремонт');
-    if (document.getElementById('opt-furniture').checked) addons.push('мебель цеха');
-    if (document.getElementById('opt-curtains').checked) addons.push('пошив штор');
-    if (document.getElementById('opt-supervision').checked) { addons.push('авторский надзор'); base += Math.round(area * 600); }
-    if (document.getElementById('opt-bti').checked) { addons.push('согласование БТИ'); base += 45000; }
+    if (document.getElementById('opt-repair').checked) addons.push((calcCfg.repairLabel || 'ремонт').toLowerCase());
+    if (document.getElementById('opt-furniture').checked) addons.push((calcCfg.furnitureLabel || 'мебель цеха').toLowerCase());
+    if (document.getElementById('opt-curtains').checked) addons.push((calcCfg.curtainsLabel || 'пошив штор').toLowerCase());
+    if (document.getElementById('opt-supervision').checked) { addons.push((calcCfg.supervisionLabel || 'авторский надзор').toLowerCase()); base += Math.round(area * Number(calcCfg.supervisionPerM2 || 0)); }
+    if (document.getElementById('opt-bti').checked) { addons.push((calcCfg.btiLabel || 'согласование БТИ').toLowerCase()); base += Number(calcCfg.btiPrice || 0); }
 
     var isPromo = t.id === 'express' && document.getElementById('opt-repair').checked;
     document.getElementById('calc-area-val').textContent = area + ' м²';
@@ -3099,34 +3444,81 @@
   });
 
   // =========================================================================
-  // 8-ШАГОВЫЙ КВИЗ
+  // 8-ШАГОВЫЙ КВИЗ (НАСТРАИВАЕМЫЙ ЧЕРЕЗ АДМИН-ПАНЕЛЬ + ПЕРЕСЧЁТ БЮДЖЕТА)
   // =========================================================================
-  var QUIZ_STEPS = [
-    {
-      key: 'projectType',
-      title: '1. Какой формат проекта вам подходит?',
-      type: 'cards',
-      options: [
-        { label: 'Экспресс-проект с ремонтом', sub: '2 500 ₽/м² · старт за 2–3 недели', img: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/cd49407a610d3445e112b604da11351d.png' },
-        { label: 'Полный дизайн-проект + 3D', sub: '5 000 ₽/м² · чертежи и комплектация', img: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/308dd36af7d145a870c305f1758c4cbe.png' },
-        { label: 'Индивидуальный расчёт', sub: 'от 2 500 ₽/м² · дома и отдельные зоны', img: 'https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/22e7f2cb32565256e0775a471a695d9f.png' }
-      ]
-    },
-    { key: 'objectType', title: '2. Какой у вас тип объекта?', type: 'pills', options: ['Квартира', 'Коттедж / дом', 'Офис / коммерция'] },
-    { key: 'housingState', title: '3. Состояние помещения сегодня?', type: 'pills', options: ['Новостройка (бетон / white box)', 'Вторичный жилой фонд', 'Старый жилой фонд'] },
-    { key: 'area', title: '4. Укажите ориентировочную площадь (м²)', type: 'input', placeholder: 'Например, 72 м²' },
-    { key: 'location', title: '5. Город, район или название ЖК', type: 'input', placeholder: 'Например, Москва, ЖК Sidney City' },
-    { key: 'repairType', title: '6. Какой ремонт планируете?', type: 'pills', options: ['Капитальный под ключ', 'Косметический', 'Только дизайн-проект'] },
-    { key: 'style', title: '7. Какая стилистика ближе?', type: 'pills', options: ['Современный', 'Минимализм', 'Неоклассика', 'Ар-деко', 'Скандинавский', 'В процессе выбора'] },
-    { key: 'timeline', title: '8. Когда планируете старт работ?', type: 'pills', options: ['В ближайшие 2 недели', 'В течение 1–2 месяцев', 'Пока прицениваюсь'] }
-  ];
-
   var quizStep = 0;
   var quizAnswers = {};
 
+  function getQuizSteps() {
+    return (CFG.quiz && Array.isArray(CFG.quiz.steps) && CFG.quiz.steps.length)
+      ? CFG.quiz.steps
+      : window.DEFAULT_SITE_CONFIG.quiz.steps;
+  }
+
+  function computeQuizEstimate() {
+    var qCfg = CFG.quiz || {};
+    var calcCfg = CFG.calculator || {};
+    var steps = getQuizSteps();
+    var areaNum = parseFloat(String(quizAnswers.area || '').replace(',', '.').replace(/[^\d.]/g, ''));
+    if (!areaNum || areaNum < 5 || areaNum > 3000) areaNum = Number(qCfg.defaultArea || 65);
+
+    var projAns = quizAnswers.projectType || '';
+    var pricePerM2 = 2500;
+    var prefix = '';
+    var tariffId = 'express';
+    var firstStep = steps[0];
+    if (firstStep && Array.isArray(firstStep.options)) {
+      for (var i = 0; i < firstStep.options.length; i++) {
+        var opt = firstStep.options[i];
+        if (typeof opt === 'object' && opt.label === projAns) {
+          pricePerM2 = Number(opt.pricePerM2 || 2500);
+          tariffId = opt.tariffId || 'express';
+          break;
+        }
+      }
+    }
+    // Синхронизируем с актуальными тарифами, если задан tariffId
+    if (tariffId && Array.isArray(CFG.tariffs)) {
+      for (var j = 0; j < CFG.tariffs.length; j++) {
+        if (CFG.tariffs[j].id === tariffId) {
+          pricePerM2 = Number(CFG.tariffs[j].pricePerM2 || pricePerM2);
+          prefix = CFG.tariffs[j].pricePrefix || '';
+          break;
+        }
+      }
+    }
+
+    var objAns = String(quizAnswers.objectType || '').toLowerCase();
+    var mult = 1;
+    if (objAns.indexOf('офис') !== -1 || objAns.indexOf('коммер') !== -1) mult = Number(calcCfg.officeMult || 1.05);
+    else if (objAns.indexOf('коттедж') !== -1 || objAns.indexOf('дом') !== -1) mult = Number(calcCfg.houseMult || 1);
+
+    var projectCost = Math.round(areaNum * pricePerM2 * mult);
+    var weeks = tariffId === 'express'
+      ? '2–3 недели'
+      : (areaNum <= 50 ? '1,5–2 месяца' : (areaNum <= 120 ? '2,5–4 месяца' : '3–5 месяцев'));
+
+    var repRates = qCfg.repairRates || {};
+    var repAns = String(quizAnswers.repairType || '').toLowerCase();
+    var repairCost = 0;
+    if (repAns.indexOf('капит') !== -1 && Number(repRates.full) > 0) repairCost = Math.round(areaNum * Number(repRates.full));
+    else if (repAns.indexOf('космет') !== -1 && Number(repRates.cosmetic) > 0) repairCost = Math.round(areaNum * Number(repRates.cosmetic));
+
+    return {
+      area: areaNum,
+      pricePerM2: pricePerM2,
+      prefix: prefix,
+      projectCost: projectCost,
+      repairCost: repairCost,
+      weeks: weeks
+    };
+  }
+
   function renderQuiz() {
+    var QUIZ_STEPS = getQuizSteps();
     var total = QUIZ_STEPS.length;
     var body = document.getElementById('quiz-body');
+    if (quizStep > total) quizStep = total;
     var pct = Math.min(100, Math.round(((quizStep + 1) / (total + 1)) * 100));
 
     if (quizStep >= total) {
@@ -3135,15 +3527,32 @@
       document.getElementById('quiz-progress-pct').textContent = '100% завершено';
       document.getElementById('quiz-progress-fill').style.width = '100%';
 
+      var est = computeQuizEstimate();
+      var showEst = !CFG.quiz || CFG.quiz.showEstimate !== false;
+      var estSummary = showEst
+        ? ('\nРасчёт по квизу (' + est.area + ' м²): дизайн-проект ' + est.prefix + fmtRub(est.projectCost) + ', срок ' + est.weeks + (est.repairCost > 0 ? (', ориентир ремонта ~' + fmtRub(est.repairCost)) : ''))
+        : '';
+
       var summaryLines = QUIZ_STEPS.map(function (st) {
         return st.title.replace(/^\d+\.\s*/, '') + ': ' + (quizAnswers[st.key] || 'не указано');
-      }).join('\n');
+      }).join('\n') + estSummary;
+
+      var estHtml = showEst
+        ? ('<div style="padding:12px 14px;border-radius:var(--radius-sm);background:var(--surface-dark);color:var(--ink-on-dark);margin-bottom:12px;">' +
+             '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--brass);margin-bottom:3px;">ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ (' + esc(est.area) + ' м²)</div>' +
+             '<div style="font-family:var(--font-display);font-size:28px;font-weight:700;line-height:1.1;color:#fff;">' + esc(est.prefix) + fmtRub(est.projectCost) + '</div>' +
+             '<div style="font-size:12px;color:var(--muted-on-dark);margin-top:4px;">Срок разработки: <strong style="color:#fff;">' + esc(est.weeks) + '</strong>' +
+               (est.repairCost > 0 ? (' · Ориентир ремонта: <strong style="color:#fff;">~' + fmtRub(est.repairCost) + '</strong>') : '') +
+             '</div>' +
+           '</div>')
+        : '';
 
       body.innerHTML =
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;align-items:start;">' +
           '<div style="padding:18px;border-radius:var(--radius-md);background:var(--bg);border:1px solid var(--border);">' +
+            estHtml +
             '<div class="sec-kicker">ВАШИ ПАРАМЕТРЫ</div>' +
-            '<h3 style="font-family:var(--font-display);font-size:26px;font-weight:600;margin-bottom:10px;">Бриф собран</h3>' +
+            '<h3 style="font-family:var(--font-display);font-size:24px;font-weight:600;margin-bottom:8px;">Бриф собран</h3>' +
             '<ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-muted);">' +
               QUIZ_STEPS.map(function (st) {
                 return '<li><strong style="color:var(--ink);">' + esc(st.title.replace(/^\d+\.\s*/, '')) + ':</strong> ' + esc(quizAnswers[st.key] || '—') + '</li>';
@@ -3153,8 +3562,9 @@
           '</div>' +
           '<form class="lead-form" id="quiz-lead-form" data-source="8-шаговый квиз">' +
             '<input type="hidden" name="meta" value="' + esc(summaryLines) + '" />' +
-            '<h3 style="font-size:19px;font-weight:800;margin-bottom:4px;">Получите смету и подборку примеров</h3>' +
-            '<p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:12px;">Оставьте контакт — дизайнер отправит расчёт бюджета и сроков под ваш объект.</p>' +
+            '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />' +
+            '<h3 style="font-size:19px;font-weight:800;margin-bottom:4px;">Получите точную смету и подборку примеров</h3>' +
+            '<p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:12px;">Оставьте контакт — дизайнер отправит детальный расчёт бюджета и сроков под ваш объект.</p>' +
             '<div class="form-field"><label>Имя</label><input name="name" type="text" class="form-input" placeholder="Ваше имя" required /></div>' +
             '<div class="form-field"><label>Телефон</label><input name="phone" type="tel" class="form-input phone-mask" placeholder="+7 (___) ___-__-__" required /></div>' +
             '<label class="consent-row"><input type="checkbox" name="consent" required /><span>Даю <button type="button" class="consent-link" data-open-consent>согласие на обработку ПДн</button> согласно <button type="button" class="consent-link" data-open-privacy>Политике конфиденциальности</button> (152-ФЗ).</span></label>' +
@@ -3175,20 +3585,21 @@
 
     var content = '<h3 class="quiz-q-title">' + esc(st.title) + '</h3>';
     if (st.type === 'cards') {
-      content += '<div class="quiz-options-grid">' + st.options.map(function (o) {
+      content += '<div class="quiz-options-grid">' + (st.options || []).map(function (o) {
         var sel = quizAnswers[st.key] === o.label ? ' selected' : '';
         return '<button type="button" class="quiz-opt' + sel + '" data-qval="' + esc(o.label) + '">' +
-          '<img src="' + esc(o.img) + '" alt="' + esc(o.label) + '" loading="lazy" />' +
+          (o.img ? '<img src="' + esc(o.img) + '" alt="' + esc(o.label) + '" loading="lazy" />' : '') +
           '<span class="quiz-opt-title">' + esc(o.label) + '</span>' +
-          '<span class="quiz-opt-sub">' + esc(o.sub) + '</span></button>';
+          '<span class="quiz-opt-sub">' + esc(o.sub || '') + '</span></button>';
       }).join('') + '</div>';
     } else if (st.type === 'pills') {
-      content += '<div class="quiz-options-grid">' + st.options.map(function (label) {
+      content += '<div class="quiz-options-grid">' + (st.options || []).map(function (opt) {
+        var label = typeof opt === 'string' ? opt : opt.label;
         var sel = quizAnswers[st.key] === label ? ' selected' : '';
         return '<button type="button" class="quiz-opt' + sel + '" data-qval="' + esc(label) + '"><span class="quiz-opt-title">' + esc(label) + '</span></button>';
       }).join('') + '</div>';
     } else {
-      content += '<div class="form-field" style="max-width:440px;margin-bottom:18px;"><input id="quiz-text-inp" type="text" class="form-input" placeholder="' + esc(st.placeholder) + '" value="' + esc(quizAnswers[st.key] || '') + '" /></div>';
+      content += '<div class="form-field" style="max-width:440px;margin-bottom:18px;"><input id="quiz-text-inp" type="text" class="form-input" placeholder="' + esc(st.placeholder || '') + '" value="' + esc(quizAnswers[st.key] || '') + '" /></div>';
     }
 
     content += '<div class="quiz-nav">' +
@@ -3204,7 +3615,7 @@
     if (prevBtn && quizStep > 0) prevBtn.addEventListener('click', function () { quizStep--; renderQuiz(); });
     document.getElementById('quiz-next').addEventListener('click', function () {
       if (st.type === 'input') quizAnswers[st.key] = document.getElementById('quiz-text-inp').value.trim() || 'Не указано';
-      else if (!quizAnswers[st.key]) quizAnswers[st.key] = typeof st.options[0] === 'string' ? st.options[0] : st.options[0].label;
+      else if (!quizAnswers[st.key] && st.options && st.options.length) quizAnswers[st.key] = typeof st.options[0] === 'string' ? st.options[0] : st.options[0].label;
       quizStep++;
       renderQuiz();
     });
@@ -3292,21 +3703,21 @@
       bodyEl.innerHTML =
         '<p>Оставляя заявку на сайте, я свободно, своей волей и в своём интересе даю согласие оператору <strong>' + esc(org) + '</strong> (адрес: ' + esc(CFG.contacts.address) + ') на обработку моих персональных данных в соответствии с 152-ФЗ.</p>' +
         '<p><strong>Перечень данных:</strong> имя, номер телефона, электронная почта (при указании), параметры объекта и комментарии.</p>' +
-        '<p><strong>Цели обработки:</strong> расчёт стоимости дизайн-проекта и ремонта, консультация, подготовка сметы и заключение договора.</p>' +
+        '<p><strong>Цели и порядок обработки:</strong> расчёт стоимости дизайн-проекта и ремонта, консультация, подготовка сметы, передача заявки в используемые студией каналы связи / CRM и исполнение договора.</p>' +
         '<p><strong>Срок и отзыв:</strong> согласие действует до достижения целей обработки и может быть отозвано письмом на <strong>' + esc(email) + '</strong>.</p>';
     } else {
       titleEl.textContent = 'Политика обработки персональных данных';
       bodyEl.innerHTML =
-        '<p><strong>1. Общие положения.</strong> Политика составлена согласно Федеральному закону № 152-ФЗ «О персональных данных» и действует в отношении всей информации, получаемой студией «' + esc(CFG.brand.name) + '» (' + esc(org) + ').</p>' +
-        '<p><strong>2. Обрабатываемые данные.</strong> Имя, телефон, электронная почта, параметры помещения из калькулятора/квиза, обезличенные данные аналитики.</p>' +
-        '<p><strong>3. Цели и хранение.</strong> Обработка ведётся для обратной связи, расчёта стоимости и исполнения обязательств. Данные хранятся с соблюдением законодательства РФ.</p>' +
-        '<p><strong>4. Контакты оператора:</strong> ' + esc(CFG.contacts.address) + ', email: <strong>' + esc(email) + '</strong>.</p>';
+        '<p><strong>1. Общие положения.</strong> Политика составлена согласно Федеральному закону № 152-ФЗ «О персональных данных» и действует в отношении информации, получаемой студией «' + esc(CFG.brand.name) + '» (' + esc(org) + ').</p>' +
+        '<p><strong>2. Обрабатываемые данные.</strong> Имя, телефон, электронная почта, параметры помещения из калькулятора/квиза, а также обезличенные данные веб-аналитики (Яндекс Метрика, пиксели аналитики при подключении).</p>' +
+        '<p><strong>3. Передача и хранение.</strong> Оператор хранит и обрабатывает данные граждан РФ на территории РФ (при использовании собственного сервера и РФ-сервисов). Передача данных допускается только техническим обработчикам, задействованным в приёме заявок и аналитике (сервер отправки, подключённая CRM, мессенджеры при обращении Пользователя), либо в случаях, предусмотренных законом РФ.</p>' +
+        '<p><strong>4. Контакты оператора:</strong> ' + esc(CFG.contacts.address) + ', email: <strong>' + esc(email) + '</strong>. <a href="privacy.html" style="color:var(--accent);text-decoration:underline;">Полный текст политики →</a></p>';
     }
     openModal('modal-privacy');
   }
 
   // =========================================================================
-  // МНОГОКАНАЛЬНАЯ ОТПРАВКА ЗАЯВОК (РФ + МИР) И ПЕРЕХОД НА СТРАНИЦУ «СПАСИБО»
+  // ОТПРАВКА ЗАЯВОК С ПРОВЕРКОЙ ДОСТАВКИ (БЕЗ СЕКРЕТОВ В БРАУЗЕРЕ)
   // =========================================================================
   window.openLeadModal = function (metaText, subText) {
     document.getElementById('ml-meta').value = metaText || 'Заявка с сайта';
@@ -3316,139 +3727,222 @@
     cmt.placeholder = metaText || 'Город, ЖК, площадь или вопрос';
     var st = document.querySelector('#modal-lead-form .form-status');
     if (st) { st.className = 'form-status'; st.textContent = ''; }
+    PAGE_LOADED_AT = Date.now();
     openModal('modal-lead');
   };
 
-  function saveLeadToLog(payload) {
+  function loadCrmLeads() {
     try {
-      var arr = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
-      arr.unshift(payload);
-      localStorage.setItem(LEADS_KEY, JSON.stringify(arr.slice(0, 100)));
-    } catch (e) {}
+      var raw = localStorage.getItem(CRM_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveCrmLeads(list) {
+    try { localStorage.setItem(CRM_KEY, JSON.stringify((list || []).slice(0, 500))); } catch (e) {}
+    updateCrmBadge();
+  }
+
+  function updateCrmBadge() {
+    var el = document.getElementById('adm-crm-cnt');
+    if (el) el.textContent = String(loadCrmLeads().length);
+  }
+
+  function recordCrmLead(payload, deliveryNote) {
+    var list = loadCrmLeads();
+    list.unshift({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      date: payload.date || new Date().toLocaleString('ru-RU'),
+      source: payload.source || 'Форма сайта',
+      name: payload.name || '',
+      phone: payload.phone || '',
+      comment: payload.comment || '',
+      meta: payload.meta || '',
+      delivery: deliveryNote || 'Внутренняя CRM',
+      status: 'Новая'
+    });
+    saveCrmLeads(list);
   }
 
   function dispatchLeadChannels(payload) {
     var integ = CFG.integrations || {};
+    var tasks = [];
+    var opaqueTasks = [];
 
-    // 1. Собственный PHP-скрипт (send.php — Email + ВК API + Telegram с вашего сервера без CORS)
-    if (integ.phpEndpoint) {
-      fetch(integ.phpEndpoint, {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({}, payload, {
-          vkPeerId: integ.vkPeerId || '',
-          tgToken: integ.telegramBotToken || '',
-          tgChatId: integ.telegramChatId || ''
-        }))
-      }).catch(function () {});
-    }
-
-    // 2. Email без сервера через FormSubmit.co
-    if (integ.formSubmitEmail && location.protocol.indexOf('http') === 0) {
-      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(integ.formSubmitEmail), {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'Новая заявка: ' + CFG.brand.name + ' (' + payload.source + ')',
-          Имя: payload.name,
-          Телефон: payload.phone,
-          Комментарий: payload.comment || '—',
-          Детали: payload.meta || '—',
-          Источник: payload.source
+    // 1. Собственный PHP-скрипт (send.php — Email + ВК API + Telegram + CRM с сервера без раскрытия токенов)
+    if (integ.usePhp !== false && integ.phpEndpoint) {
+      tasks.push(
+        fetch(integ.phpEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.json().catch(function () { return null; }).then(function (data) {
+            if (res.ok && data && data.ok === true) return { channel: 'php', ok: true };
+            var errMsg = (data && data.error) ? data.error : ('Ошибка сервера (' + res.status + ')');
+            return { channel: 'php', ok: false, error: errMsg };
+          });
+        }).catch(function () {
+          return { channel: 'php', ok: false, error: 'Сервер обработки заявок недоступен' };
         })
-      }).catch(function () {});
+      );
     }
 
-    // 3. Альтернативный Email без сервера через Web3Forms
-    if (integ.web3formsKey) {
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: integ.web3formsKey,
-          subject: 'Заявка ' + CFG.brand.name + ': ' + payload.name,
-          name: payload.name,
-          phone: payload.phone,
-          message: (payload.comment || '') + '\n' + (payload.meta || '') + '\nИсточник: ' + payload.source
+    // 2. Email без сервера через FormSubmit.co (опционально)
+    if (integ.useFormSubmit && integ.formSubmitEmail && location.protocol.indexOf('http') === 0) {
+      tasks.push(
+        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(integ.formSubmitEmail), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'Новая заявка: ' + CFG.brand.name + ' (' + payload.source + ')',
+            Имя: payload.name,
+            Телефон: payload.phone,
+            Комментарий: payload.comment || '—',
+            Детали: payload.meta || '—',
+            Источник: payload.source
+          })
+        }).then(function (res) {
+          return res.json().catch(function () { return null; }).then(function (data) {
+            var ok = res.ok && data && (data.success === true || data.success === 'true');
+            return { channel: 'formsubmit', ok: ok, error: ok ? '' : 'FormSubmit не подтвердил доставку' };
+          });
+        }).catch(function () {
+          return { channel: 'formsubmit', ok: false, error: 'Ошибка соединения с FormSubmit' };
         })
-      }).catch(function () {});
+      );
     }
 
-    // 4. EmailJS (ServiceID|TemplateID|PublicKey — работает с Яндекс.Почтой и Mail.ru без PHP)
-    if (integ.emailjsCreds && integ.emailjsCreds.indexOf('|') !== -1) {
+    // 3. Web3Forms (опционально)
+    if (integ.useWeb3Forms && integ.web3formsKey) {
+      tasks.push(
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: integ.web3formsKey,
+            subject: 'Заявка ' + CFG.brand.name + ': ' + payload.name,
+            name: payload.name,
+            phone: payload.phone,
+            message: (payload.comment || '') + '\n' + (payload.meta || '') + '\nИсточник: ' + payload.source
+          })
+        }).then(function (res) {
+          return res.json().catch(function () { return null; }).then(function (data) {
+            var ok = res.ok && data && data.success === true;
+            return { channel: 'web3forms', ok: ok, error: ok ? '' : 'Web3Forms не подтвердил доставку' };
+          });
+        }).catch(function () {
+          return { channel: 'web3forms', ok: false, error: 'Ошибка соединения с Web3Forms' };
+        })
+      );
+    }
+
+    // 4. EmailJS (ServiceID|TemplateID|PublicKey, опционально)
+    if (integ.useEmailJS && integ.emailjsCreds && integ.emailjsCreds.indexOf('|') !== -1) {
       var ejs = integ.emailjsCreds.split('|').map(function (s) { return s.trim(); });
       if (ejs.length >= 3 && ejs[0] && ejs[1] && ejs[2]) {
-        fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST',
-          keepalive: true,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service_id: ejs[0],
-            template_id: ejs[1],
-            user_id: ejs[2],
-            template_params: {
-              from_name: payload.name,
-              phone: payload.phone,
-              comment: payload.comment || '—',
-              meta: payload.meta || '—',
-              source: payload.source
-            }
+        tasks.push(
+          fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              service_id: ejs[0],
+              template_id: ejs[1],
+              user_id: ejs[2],
+              template_params: {
+                from_name: payload.name,
+                phone: payload.phone,
+                comment: payload.comment || '—',
+                meta: payload.meta || '—',
+                source: payload.source
+              }
+            })
+          }).then(function (res) {
+            return { channel: 'emailjs', ok: res.ok, error: res.ok ? '' : 'EmailJS отклонил запрос' };
+          }).catch(function () {
+            return { channel: 'emailjs', ok: false, error: 'Ошибка соединения с EmailJS' };
           })
-        }).catch(function () {});
+        );
       }
     }
 
-    // 5. Google Таблицы (Apps Script Web App URL)
-    if (integ.googleScriptUrl) {
-      fetch(integ.googleScriptUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }).catch(function () {});
-    }
-
-    // 6. Webhook (ВКонтакте через Albato/Senler, Битрикс24 REST crm.lead.add, amoCRM, Make, Tilda, PL)
-    if (integ.webhookUrl) {
+    // 5. Webhook (Albato / Senler / Битрикс24 / amoCRM / Make / Tilda, опционально)
+    if (integ.useWebhook && integ.webhookUrl) {
       var whUrl = integ.webhookUrl.trim();
+      var whPromise;
       if (whUrl.indexOf('crm.lead.add') !== -1) {
-        // Формат для Битрикс24
         var b24 = new URLSearchParams();
         b24.append('fields[TITLE]', 'Заявка с сайта: ' + payload.name);
         b24.append('fields[NAME]', payload.name);
         b24.append('fields[PHONE][0][VALUE]', payload.phone);
         b24.append('fields[PHONE][0][VALUE_TYPE]', 'WORK');
         b24.append('fields[COMMENTS]', (payload.comment || '') + ' | ' + (payload.meta || '') + ' (' + payload.source + ')');
-        fetch(whUrl, { method: 'POST', keepalive: true, body: b24 }).catch(function () {});
+        whPromise = fetch(whUrl, { method: 'POST', body: b24 });
       } else {
-        fetch(whUrl, {
+        whPromise = fetch(whUrl, {
           method: 'POST',
-          keepalive: true,
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
-        }).catch(function () {});
+        });
       }
+      tasks.push(
+        whPromise.then(function (res) {
+          return { channel: 'webhook', ok: res.ok, error: res.ok ? '' : ('Webhook вернул HTTP ' + res.status) };
+        }).catch(function () {
+          return { channel: 'webhook', ok: false, error: 'Webhook недоступен (возможен блок CORS)' };
+        })
+      );
     }
 
-    // 5. Прямая отправка в Telegram Bot API
-    if (integ.telegramBotToken && integ.telegramChatId) {
-      var txt = 'Новая заявка с сайта ' + CFG.brand.name + '\n' +
-        'Источник: ' + payload.source + '\n' +
-        'Имя: ' + payload.name + '\n' +
-        'Телефон: ' + payload.phone + '\n' +
-        (payload.comment ? 'Комментарий: ' + payload.comment + '\n' : '') +
-        (payload.meta ? 'Детали: ' + payload.meta : '');
-      fetch('https://api.telegram.org/bot' + integ.telegramBotToken + '/sendMessage', {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: integ.telegramChatId, text: txt })
-      }).catch(function () {});
+    // 6. Google Таблицы (Apps Script Web App с mode: no-cors возвращает непрозрачный ответ)
+    if (integ.useGoogleSheet && integ.googleScriptUrl) {
+      opaqueTasks.push(
+        fetch(integ.googleScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function () {
+          return { channel: 'gsheet', ok: true };
+        }).catch(function () {
+          return { channel: 'gsheet', ok: false, error: 'Ошибка отправки в Google Таблицы' };
+        })
+      );
     }
+
+    var allPromises = tasks.concat(opaqueTasks);
+    if (!allPromises.length) {
+      if (integ.testCrmFallback) {
+        return Promise.resolve({ ok: true, mode: 'crm_fallback', channels: ['crm_local'], error: '' });
+      }
+      return Promise.resolve({
+        ok: false,
+        mode: 'none',
+        error: 'На сайте не настроен ни один канал доставки заявок. Пожалуйста, позвоните нам или напишите в Telegram.'
+      });
+    }
+
+    return Promise.all(allPromises).then(function (results) {
+      var okChannels = results.filter(function (r) { return r.ok; }).map(function (r) { return r.channel; });
+      var verifiedOk = results.some(function (r) { return r.channel !== 'gsheet' && r.ok; });
+      var onlyOpaqueOk = !tasks.length && results.some(function (r) { return r.ok; });
+      if (verifiedOk || onlyOpaqueOk) {
+        return { ok: true, mode: 'external', channels: okChannels, results: results };
+      }
+      var firstErr = '';
+      for (var i = 0; i < results.length; i++) {
+        if (!results[i].ok && results[i].error) { firstErr = results[i].error; break; }
+      }
+      if (integ.testCrmFallback) {
+        return { ok: true, mode: 'crm_fallback', channels: ['crm_local'], warning: firstErr, results: results };
+      }
+      return {
+        ok: false,
+        mode: 'failed',
+        error: firstErr || 'Не удалось доставить заявку. Пожалуйста, позвоните нам или напишите в мессенджер.'
+      };
+    });
   }
 
   function showThanksFallback(msg) {
@@ -3460,6 +3954,7 @@
   function submitLead(form) {
     var consent = form.querySelector('input[name="consent"]');
     var status = form.querySelector('.form-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
     status.className = 'form-status';
     status.textContent = '';
 
@@ -3469,6 +3964,7 @@
       return;
     }
 
+    var hpVal = ((form.querySelector('[name="website"]') || {}).value || '').trim();
     var nameVal = ((form.querySelector('[name="name"]') || {}).value || '').trim();
     var phoneVal = ((form.querySelector('[name="phone"]') || {}).value || '').trim();
     var phoneDigits = phoneVal.replace(/\D/g, '');
@@ -3490,40 +3986,78 @@
       phone: phoneVal,
       comment: ((form.querySelector('[name="comment"]') || {}).value || '').trim(),
       meta: ((form.querySelector('[name="meta"]') || {}).value || '').trim(),
-      page: location.href
+      page: location.href,
+      website: hpVal,
+      consent: true,
+      formRenderedAt: PAGE_LOADED_AT
     };
 
-    saveLeadToLog(payload);
-    try { sessionStorage.setItem('shtrih_last_lead', JSON.stringify(payload)); } catch (e) {}
-    trackGoal('lead_submit');
-    dispatchLeadChannels(payload);
-
-    form.reset();
-    var integ = CFG.integrations || {};
-    var thanksUrl = (integ.thanksUrl || '').trim();
-
-    if (!thanksUrl) {
-      showThanksFallback(integ.successMessage);
-      return;
+    var origBtnText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
     }
 
-    if (location.protocol.indexOf('http') === 0 && !/^https?:\/\//i.test(thanksUrl)) {
-      // Проверяем доступность thanks.html на сервере, чтобы при вставке только index.html в Tilda не получить 404
-      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 700) : null;
-      fetch(thanksUrl, { method: 'HEAD', signal: ctrl ? ctrl.signal : undefined })
-        .then(function (res) {
-          if (tm) clearTimeout(tm);
-          if (res.ok) window.location.href = thanksUrl;
-          else showThanksFallback(integ.successMessage);
-        })
-        .catch(function () {
-          if (tm) clearTimeout(tm);
-          showThanksFallback(integ.successMessage);
-        });
-    } else {
-      window.location.href = thanksUrl;
-    }
+    dispatchLeadChannels(payload).then(function (outcome) {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origBtnText;
+      }
+
+      if (!outcome.ok) {
+        status.className = 'form-status err';
+        status.innerHTML = esc(outcome.error) + ' Вы можете сразу позвонить <a href="tel:' + esc(CFG.contacts.phoneHref) + '" style="text-decoration:underline;font-weight:700;">' + esc(CFG.contacts.phoneDisplay) + '</a> или написать в <a href="' + esc(CFG.contacts.telegram) + '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Telegram</a>.';
+        return;
+      }
+
+      var isFallbackCrm = outcome.mode === 'crm_fallback';
+      var crmLabel = isFallbackCrm
+        ? 'Тест без сервера (внутренняя CRM)'
+        : ('Отправлено: ' + (outcome.channels || ['сервер']).join(', '));
+      recordCrmLead(payload, crmLabel);
+
+      try {
+        sessionStorage.setItem('shtrih_last_lead', JSON.stringify({
+          name: payload.name,
+          phone: payload.phone,
+          source: payload.source
+        }));
+      } catch (e) {}
+
+      trackGoal('lead_submit');
+      form.reset();
+      PAGE_LOADED_AT = Date.now();
+
+      var integ = CFG.integrations || {};
+      var thanksUrl = (integ.thanksUrl || '').trim();
+
+      if (isFallbackCrm) {
+        showThanksFallback((integ.successMessage || 'Заявка принята!') + ' (Тестовый режим без сервера: заявка записана во Внутреннюю CRM в /admin).');
+        return;
+      }
+
+      if (!thanksUrl) {
+        showThanksFallback(integ.successMessage);
+        return;
+      }
+
+      if (location.protocol.indexOf('http') === 0 && !/^https?:\/\//i.test(thanksUrl)) {
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 700) : null;
+        fetch(thanksUrl, { method: 'HEAD', signal: ctrl ? ctrl.signal : undefined })
+          .then(function (res) {
+            if (tm) clearTimeout(tm);
+            if (res.ok) window.location.href = thanksUrl;
+            else showThanksFallback(integ.successMessage);
+          })
+          .catch(function () {
+            if (tm) clearTimeout(tm);
+            showThanksFallback(integ.successMessage);
+          });
+      } else {
+        window.location.href = thanksUrl;
+      }
+    });
   }
 
   function bindAllDynamicTriggers() {
@@ -3561,7 +4095,7 @@
   }
 
   // =========================================================================
-  // АДМИН-ПАНЕЛЬ (ЗАКРЫТА ПАРОЛЕМ, УПРАВЛЯЕТ SEO, ДОМЕНОМ, МЕТРИКОЙ И ФОТО)
+  // АДМИН-ПАНЕЛЬ (ВХОД: /admin, ?admin, #admin ИЛИ Ctrl+Shift+A)
   // =========================================================================
   function compressImageFile(file, callback) {
     var reader = new FileReader();
@@ -3589,21 +4123,50 @@
     document.getElementById('adm-desc-len').textContent = document.getElementById('adm-seo-desc').value.length;
   }
 
+  function checkAdmDuplicateChannels() {
+    var activeCount = [
+      document.getElementById('adm-use-php').checked && document.getElementById('adm-php-url').value.trim(),
+      document.getElementById('adm-use-formsubmit').checked && document.getElementById('adm-formsubmit-email').value.trim(),
+      document.getElementById('adm-use-web3forms').checked && document.getElementById('adm-web3forms-key').value.trim(),
+      document.getElementById('adm-use-emailjs').checked && document.getElementById('adm-emailjs').value.trim()
+    ].filter(Boolean).length;
+    var hasWebhook = document.getElementById('adm-use-webhook').checked && document.getElementById('adm-webhook').value.trim();
+    var hasSheet = document.getElementById('adm-use-gsheet').checked && document.getElementById('adm-gsheet').value.trim();
+    var hasCrmFallback = document.getElementById('adm-test-crm-fallback').checked;
+    var w = document.getElementById('adm-dup-warn');
+    if (activeCount > 1) {
+      w.style.display = 'block';
+      w.textContent = 'Внимание: включено сразу ' + activeCount + ' почтовых/серверных канала — возможны дубли заявок. Оставьте галочку только на одном основном канале.';
+    } else if (activeCount === 0 && !hasWebhook && !hasSheet) {
+      w.style.display = 'block';
+      w.textContent = hasCrmFallback
+        ? 'Внешние каналы не заданы — работает тестовый режим: все заявки сохраняются только во вкладку «Внутренняя CRM» этого браузера.'
+        : 'Все каналы выключены и тестовый режим отключён — посетители не смогут отправить заявку.';
+    } else {
+      w.style.display = 'none';
+      w.textContent = '';
+    }
+  }
+
   function openAdminPanel() {
-    document.getElementById('adm-brand').value = CFG.brand.name;
-    document.getElementById('adm-sub').value = CFG.brand.sub;
-    document.getElementById('adm-h1').value = CFG.brand.h1;
-    document.getElementById('adm-phone').value = CFG.contacts.phoneDisplay;
-    document.getElementById('adm-email').value = CFG.contacts.email;
-    document.getElementById('adm-address').value = CFG.contacts.address;
-    document.getElementById('adm-legal').value = CFG.contacts.legal;
-    document.getElementById('adm-years').value = CFG.brand.years;
-    document.getElementById('adm-projects').value = CFG.brand.projectsCount;
-    document.getElementById('adm-realized').value = CFG.brand.realizedCount;
-    document.getElementById('adm-tg').value = CFG.contacts.telegram;
+    document.getElementById('adm-brand').value = CFG.brand.name || '';
+    document.getElementById('adm-sub').value = CFG.brand.sub || '';
+    document.getElementById('adm-hero-badge').value = CFG.brand.heroBadge || '';
+    document.getElementById('adm-h1').value = CFG.brand.h1 || '';
+    document.getElementById('adm-phone').value = CFG.contacts.phoneDisplay || '';
+    document.getElementById('adm-email').value = CFG.contacts.email || '';
+    document.getElementById('adm-address').value = CFG.contacts.address || '';
+    document.getElementById('adm-hours').value = CFG.contacts.hours || '';
+    document.getElementById('adm-legal').value = CFG.contacts.legal || '';
+    document.getElementById('adm-founder-name').value = CFG.brand.founderName || '';
+    document.getElementById('adm-years').value = CFG.brand.years || '';
+    document.getElementById('adm-projects').value = CFG.brand.projectsCount || '';
+    document.getElementById('adm-realized').value = CFG.brand.realizedCount || '';
+    document.getElementById('adm-tg').value = CFG.contacts.telegram || '';
     document.getElementById('adm-wa').value = CFG.contacts.whatsapp || '';
-    document.getElementById('adm-vk').value = CFG.contacts.vk;
-    document.getElementById('adm-hero-desc').value = CFG.brand.heroDesc;
+    document.getElementById('adm-vk').value = CFG.contacts.vk || '';
+    document.getElementById('adm-hero-desc').value = CFG.brand.heroDesc || '';
+    document.getElementById('adm-founder-bio').value = CFG.brand.founderBio || '';
 
     document.getElementById('adm-domain').value = CFG.seo.domain || 'https://inovikova.com';
     document.getElementById('adm-metrika-id').value = CFG.seo.metrikaId || '';
@@ -3616,23 +4179,59 @@
     document.getElementById('adm-og-img').value = CFG.seo.ogImage || '';
     updateSeoCounters();
 
-    document.getElementById('adm-thanks-url').value = CFG.integrations.thanksUrl || 'thanks.html';
+    document.getElementById('adm-thanks-url').value = CFG.integrations.thanksUrl || '';
+    document.getElementById('adm-use-php').checked = CFG.integrations.usePhp !== false;
     document.getElementById('adm-php-url').value = CFG.integrations.phpEndpoint || '';
-    document.getElementById('adm-formsubmit-email').value = CFG.integrations.formSubmitEmail || '';
-    document.getElementById('adm-web3forms-key').value = CFG.integrations.web3formsKey || '';
-    document.getElementById('adm-emailjs').value = CFG.integrations.emailjsCreds || '';
-    document.getElementById('adm-gsheet').value = CFG.integrations.googleScriptUrl || '';
+    document.getElementById('adm-test-crm-fallback').checked = CFG.integrations.testCrmFallback !== false;
+    document.getElementById('adm-use-webhook').checked = !!CFG.integrations.useWebhook;
     document.getElementById('adm-webhook').value = CFG.integrations.webhookUrl || '';
-    document.getElementById('adm-tg-token').value = CFG.integrations.telegramBotToken || '';
-    document.getElementById('adm-tg-chat').value = CFG.integrations.telegramChatId || '';
-    document.getElementById('adm-vk-peer').value = CFG.integrations.vkPeerId || '';
+    document.getElementById('adm-use-gsheet').checked = !!CFG.integrations.useGoogleSheet;
+    document.getElementById('adm-gsheet').value = CFG.integrations.googleScriptUrl || '';
+    document.getElementById('adm-use-formsubmit').checked = !!CFG.integrations.useFormSubmit;
+    document.getElementById('adm-formsubmit-email').value = CFG.integrations.formSubmitEmail || '';
+    document.getElementById('adm-use-web3forms').checked = !!CFG.integrations.useWeb3Forms;
+    document.getElementById('adm-web3forms-key').value = CFG.integrations.web3formsKey || '';
+    document.getElementById('adm-use-emailjs').checked = !!CFG.integrations.useEmailJS;
+    document.getElementById('adm-emailjs').value = CFG.integrations.emailjsCreds || '';
     document.getElementById('adm-success-msg').value = CFG.integrations.successMessage || '';
+    var defEmail = CFG.contacts.email || 'inovikova.design@yandex.ru';
+    document.getElementById('adm-sec-email').value = defEmail;
+    if (!document.getElementById('adm-sec-smtp-user').value.trim()) {
+      document.getElementById('adm-sec-smtp-user').value = defEmail;
+    }
+    document.getElementById('adm-sec-webhook').value = '';
     document.getElementById('adm-test-status').className = 'form-status';
     document.getElementById('adm-test-status').textContent = '';
+    document.getElementById('adm-new-login').value = '';
+    document.getElementById('adm-new-pass').value = '';
+    checkAdmDuplicateChannels();
+
+    var calcCfg = CFG.calculator || {};
+    var qCfg = CFG.quiz || {};
+    var repRates = qCfg.repairRates || {};
+    document.getElementById('adm-calc-def-area').value = calcCfg.defaultArea != null ? calcCfg.defaultArea : 65;
+    document.getElementById('adm-calc-min-area').value = calcCfg.minArea != null ? calcCfg.minArea : 20;
+    document.getElementById('adm-calc-max-area').value = calcCfg.maxArea != null ? calcCfg.maxArea : 350;
+    document.getElementById('adm-calc-sup').value = calcCfg.supervisionPerM2 != null ? calcCfg.supervisionPerM2 : 600;
+    document.getElementById('adm-calc-bti').value = calcCfg.btiPrice != null ? calcCfg.btiPrice : 45000;
+    document.getElementById('adm-calc-house').value = calcCfg.houseMult != null ? calcCfg.houseMult : 1;
+    document.getElementById('adm-calc-office').value = calcCfg.officeMult != null ? calcCfg.officeMult : 1.05;
+    document.getElementById('adm-calc-flat-lbl').value = calcCfg.flatLabel || 'Квартира';
+    document.getElementById('adm-calc-house-lbl').value = calcCfg.houseLabel || 'Коттедж / дом';
+    document.getElementById('adm-calc-office-lbl').value = calcCfg.officeLabel || 'Офис / коммерция';
+    document.getElementById('adm-calc-rep-lbl').value = calcCfg.repairLabel || 'Ремонт с нашими бригадами';
+    document.getElementById('adm-calc-furn-lbl').value = calcCfg.furnitureLabel || 'Кухня / мебель нашего цеха';
+    document.getElementById('adm-calc-curt-lbl').value = calcCfg.curtainsLabel || 'Пошив штор и текстиль';
+    document.getElementById('adm-calc-sup-lbl').value = calcCfg.supervisionLabel || 'Авторский надзор';
+    document.getElementById('adm-calc-bti-lbl').value = calcCfg.btiLabel || 'Согласование в БТИ';
+    document.getElementById('adm-quiz-def-area').value = qCfg.defaultArea != null ? qCfg.defaultArea : 65;
+    document.getElementById('adm-quiz-rep-full').value = repRates.full != null ? repRates.full : 18000;
+    document.getElementById('adm-quiz-rep-cosm').value = repRates.cosmetic != null ? repRates.cosmetic : 7500;
+    document.getElementById('adm-quiz-show-est').checked = qCfg.showEstimate !== false;
 
     var tWrap = document.getElementById('adm-tariffs-list');
     tWrap.innerHTML = '';
-    CFG.tariffs.forEach(function (t, i) {
+    (CFG.tariffs || []).forEach(function (t, i) {
       var box = document.createElement('div');
       box.style.cssText = 'padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);';
       box.innerHTML =
@@ -3641,33 +4240,96 @@
           '<div class="form-field"><label>Цена ₽/м²</label><input type="number" class="form-input adm-t-price" data-i="' + i + '" value="' + esc(t.pricePerM2) + '" /></div>' +
           '<div class="form-field"><label>Срок</label><input class="form-input adm-t-dur" data-i="' + i + '" value="' + esc(t.duration) + '" /></div>' +
           '<div class="form-field"><label>Префикс (например «от »)</label><input class="form-input adm-t-pref" data-i="' + i + '" value="' + esc(t.pricePrefix || '') + '" /></div>' +
-        '</div>';
+        '</div>' +
+        '<div class="form-field" style="margin-bottom:0;"><label>Краткое описание</label><input class="form-input adm-t-desc" data-i="' + i + '" value="' + esc(t.shortDesc || '') + '" /></div>';
       tWrap.appendChild(box);
     });
 
+    renderAdminSlides();
     renderAdminPortfolio();
-    renderAdminLeads();
+    renderAdminFaq();
+    renderAdminQuiz();
+    renderAdminCrm();
+    updateCrmBadge();
     openModal('modal-admin');
   }
 
   document.getElementById('adm-seo-title').addEventListener('input', updateSeoCounters);
   document.getElementById('adm-seo-desc').addEventListener('input', updateSeoCounters);
+  ['adm-use-php', 'adm-test-crm-fallback', 'adm-use-webhook', 'adm-use-gsheet', 'adm-use-formsubmit', 'adm-use-web3forms', 'adm-use-emailjs', 'adm-php-url', 'adm-formsubmit-email', 'adm-web3forms-key', 'adm-emailjs', 'adm-webhook', 'adm-gsheet'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', checkAdmDuplicateChannels);
+      el.addEventListener('change', checkAdmDuplicateChannels);
+    }
+  });
+
+  function renderAdminSlides() {
+    var sWrap = document.getElementById('adm-slides-list');
+    sWrap.innerHTML = '';
+    (CFG.heroSlides || []).forEach(function (s, i) {
+      var box = document.createElement('div');
+      box.style.cssText = 'padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);';
+      box.innerHTML =
+        '<div class="admin-grid-2">' +
+          '<div class="form-field"><label>Слайд #' + (i + 1) + ' — URL / путь</label><input class="form-input adm-s-url" data-i="' + i + '" value="' + esc(s.url) + '" /></div>' +
+          '<div class="form-field"><label>Подпись на главном экране</label><input class="form-input adm-s-cap" data-i="' + i + '" value="' + esc(s.caption) + '" /></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+          '<label class="btn btn-outline btn-sm" style="cursor:pointer;">Загрузить фото с ПК<input type="file" accept="image/*" class="adm-s-file" data-i="' + i + '" style="display:none;" /></label>' +
+          '<button type="button" class="btn btn-outline btn-sm adm-s-del" data-i="' + i + '">Удалить слайд</button>' +
+        '</div>';
+      sWrap.appendChild(box);
+    });
+    sWrap.querySelectorAll('.adm-s-file').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var idx = Number(inp.dataset.i);
+        var file = inp.files && inp.files[0];
+        if (!file) return;
+        compressImageFile(file, function (dataUrl) {
+          CFG.heroSlides[idx].url = dataUrl;
+          renderAdminSlides();
+          renderHeroSlide();
+        });
+      });
+    });
+    sWrap.querySelectorAll('.adm-s-del').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if ((CFG.heroSlides || []).length <= 1) { alert('Должен остаться хотя бы 1 слайд.'); return; }
+        CFG.heroSlides.splice(Number(btn.dataset.i), 1);
+        renderAdminSlides();
+        renderHeroSlide();
+      });
+    });
+  }
 
   function renderAdminPortfolio() {
     var pWrap = document.getElementById('adm-portfolio-list');
     pWrap.innerHTML = '';
-    CFG.portfolio.forEach(function (p, i) {
+    (CFG.portfolio || []).forEach(function (p, i) {
       var box = document.createElement('div');
       box.style.cssText = 'padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);';
+      var cats = [
+        ['flat', 'Квартиры (flat)'],
+        ['house', 'Коттеджи (house)'],
+        ['commercial', 'Офисы (commercial)'],
+        ['kids', 'Детские (kids)']
+      ].map(function (c) {
+        return '<option value="' + c[0] + '"' + (p.category === c[0] ? ' selected' : '') + '>' + c[1] + '</option>';
+      }).join('');
+      var imgsText = (p.images && p.images.length ? p.images : [p.thumb]).join('\n');
       box.innerHTML =
         '<div class="admin-grid-2">' +
           '<div class="form-field"><label>Объект #' + (i + 1) + '</label><input class="form-input adm-p-title" data-i="' + i + '" value="' + esc(p.title) + '" /></div>' +
           '<div class="form-field"><label>Площадь</label><input class="form-input adm-p-area" data-i="' + i + '" value="' + esc(p.area || '') + '" /></div>' +
-          '<div class="form-field"><label>URL / путь обложки (images/...)</label><input class="form-input adm-p-thumb" data-i="' + i + '" value="' + esc(p.thumb) + '" /></div>' +
-          '<div class="form-field"><label>Категория (flat / house / commercial / kids)</label><input class="form-input adm-p-cat" data-i="' + i + '" value="' + esc(p.category) + '" /></div>' +
+          '<div class="form-field"><label>Локация</label><input class="form-input adm-p-loc" data-i="' + i + '" value="' + esc(p.location || 'Москва') + '" /></div>' +
+          '<div class="form-field"><label>Категория</label><select class="form-input adm-p-cat" data-i="' + i + '">' + cats + '</select></div>' +
         '</div>' +
+        '<div class="form-field"><label>Обложка карточки (URL или images/...)</label><input class="form-input adm-p-thumb" data-i="' + i + '" value="' + esc(p.thumb) + '" /></div>' +
+        '<div class="form-field"><label>Фотографии внутри галереи (по 1 URL в строке)</label><textarea rows="2" class="form-input adm-p-imgs" data-i="' + i + '">' + esc(imgsText) + '</textarea></div>' +
         '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
-          '<label class="btn btn-outline btn-sm" style="cursor:pointer;">Загрузить фото с ПК<input type="file" accept="image/*" class="adm-p-file" data-i="' + i + '" style="display:none;" /></label>' +
+          '<label class="btn btn-outline btn-sm" style="cursor:pointer;">Загрузить обложку с ПК<input type="file" accept="image/*" class="adm-p-file" data-i="' + i + '" style="display:none;" /></label>' +
+          '<label class="btn btn-outline btn-sm" style="cursor:pointer;">+ Добавить фото в галерею<input type="file" accept="image/*" class="adm-p-add-img" data-i="' + i + '" style="display:none;" /></label>' +
           '<button type="button" class="btn btn-outline btn-sm adm-p-del" data-i="' + i + '">Удалить</button>' +
         '</div>';
       pWrap.appendChild(box);
@@ -3688,6 +4350,20 @@
       });
     });
 
+    pWrap.querySelectorAll('.adm-p-add-img').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var idx = Number(inp.dataset.i);
+        var file = inp.files && inp.files[0];
+        if (!file) return;
+        compressImageFile(file, function (dataUrl) {
+          if (!Array.isArray(CFG.portfolio[idx].images)) CFG.portfolio[idx].images = [];
+          CFG.portfolio[idx].images.push(dataUrl);
+          renderAdminPortfolio();
+          renderPortfolio();
+        });
+      });
+    });
+
     pWrap.querySelectorAll('.adm-p-del').forEach(function (btn) {
       btn.addEventListener('click', function () {
         CFG.portfolio.splice(Number(btn.dataset.i), 1);
@@ -3697,31 +4373,166 @@
     });
   }
 
-  function renderAdminLeads() {
-    var leads = [];
-    try { leads = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]'); } catch (e) {}
-    document.getElementById('adm-leads-cnt').textContent = leads.length;
-    var wrap = document.getElementById('adm-leads-table');
-    if (!leads.length) {
-      wrap.innerHTML = '<p style="font-size:13px;color:var(--ink-muted);">Заявок пока нет. Протестируйте любую форму или квиз.</p>';
+  function renderAdminFaq() {
+    var fWrap = document.getElementById('adm-faq-list');
+    fWrap.innerHTML = '';
+    (CFG.faq || []).forEach(function (f, i) {
+      var box = document.createElement('div');
+      box.style.cssText = 'padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);';
+      box.innerHTML =
+        '<div class="form-field"><label>Вопрос #' + (i + 1) + '</label><input class="form-input adm-f-q" data-i="' + i + '" value="' + esc(f.q) + '" /></div>' +
+        '<div class="form-field"><label>Ответ</label><textarea rows="2" class="form-input adm-f-a" data-i="' + i + '">' + esc(f.a) + '</textarea></div>' +
+        '<button type="button" class="btn btn-outline btn-sm adm-f-del" data-i="' + i + '">Удалить вопрос</button>';
+      fWrap.appendChild(box);
+    });
+    fWrap.querySelectorAll('.adm-f-del').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        CFG.faq.splice(Number(btn.dataset.i), 1);
+        renderAdminFaq();
+        renderFaq();
+      });
+    });
+  }
+
+  function renderAdminQuiz() {
+    var qWrap = document.getElementById('adm-quiz-steps');
+    qWrap.innerHTML = '';
+    var steps = getQuizSteps();
+    steps.forEach(function (st, i) {
+      var box = document.createElement('div');
+      box.style.cssText = 'padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);';
+      var typeOpts = [
+        ['cards', 'Карточки с фото и ценой'],
+        ['pills', 'Кнопки выбора'],
+        ['input', 'Текстовое поле']
+      ].map(function (tp) {
+        return '<option value="' + tp[0] + '"' + (st.type === tp[0] ? ' selected' : '') + '>' + tp[1] + '</option>';
+      }).join('');
+
+      var optsHtml = '';
+      if (st.type === 'cards') {
+        optsHtml = (st.options || []).map(function (o, j) {
+          return '<div style="padding:6px;border:1px dashed var(--border);border-radius:6px;margin-top:6px;">' +
+            '<div class="admin-grid-2">' +
+              '<div class="form-field"><label>Вариант #' + (j + 1) + ' — название</label><input class="form-input adm-qo-lbl" data-i="' + i + '" data-j="' + j + '" value="' + esc(o.label || '') + '" /></div>' +
+              '<div class="form-field"><label>Подпись под названием</label><input class="form-input adm-qo-sub" data-i="' + i + '" data-j="' + j + '" value="' + esc(o.sub || '') + '" /></div>' +
+              '<div class="form-field"><label>Цена ₽/м² для расчёта</label><input type="number" class="form-input adm-qo-price" data-i="' + i + '" data-j="' + j + '" value="' + esc(o.pricePerM2 || 2500) + '" /></div>' +
+              '<div class="form-field"><label>URL фото карточки</label><input class="form-input adm-qo-img" data-i="' + i + '" data-j="' + j + '" value="' + esc(o.img || '') + '" /></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      } else if (st.type === 'pills') {
+        var lines = (st.options || []).map(function (o) { return typeof o === 'string' ? o : (o.label || ''); }).join('\n');
+        optsHtml = '<div class="form-field" style="margin-top:6px;margin-bottom:0;"><label>Варианты (по 1 в строке)</label><textarea rows="2" class="form-input adm-q-opts" data-i="' + i + '">' + esc(lines) + '</textarea></div>';
+      } else {
+        optsHtml = '<div class="form-field" style="margin-top:6px;margin-bottom:0;"><label>Подсказка внутри поля (placeholder)</label><input class="form-input adm-q-ph" data-i="' + i + '" value="' + esc(st.placeholder || '') + '" /></div>';
+      }
+
+      box.innerHTML =
+        '<div class="admin-grid-2">' +
+          '<div class="form-field"><label>Шаг #' + (i + 1) + ' — заголовок вопроса</label><input class="form-input adm-q-title" data-i="' + i + '" value="' + esc(st.title || '') + '" /></div>' +
+          '<div class="form-field"><label>Тип шага</label><select class="form-input adm-q-type" data-i="' + i + '">' + typeOpts + '</select></div>' +
+        '</div>' +
+        optsHtml +
+        '<div style="margin-top:6px;"><button type="button" class="btn btn-outline btn-sm adm-q-del" data-i="' + i + '">Удалить шаг</button></div>';
+      qWrap.appendChild(box);
+    });
+
+    qWrap.querySelectorAll('.adm-q-type').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var idx = Number(sel.dataset.i);
+        var nextType = sel.value;
+        CFG.quiz.steps[idx].type = nextType;
+        if (nextType === 'cards' && (!Array.isArray(CFG.quiz.steps[idx].options) || typeof CFG.quiz.steps[idx].options[0] === 'string')) {
+          CFG.quiz.steps[idx].options = [{ label: 'Вариант 1', sub: '2 500 ₽/м²', pricePerM2: 2500, img: CFG.heroSlides[0] ? CFG.heroSlides[0].url : '' }];
+        } else if (nextType === 'pills' && (!Array.isArray(CFG.quiz.steps[idx].options) || typeof CFG.quiz.steps[idx].options[0] === 'object')) {
+          CFG.quiz.steps[idx].options = ['Вариант 1', 'Вариант 2'];
+        } else if (nextType === 'input' && !CFG.quiz.steps[idx].placeholder) {
+          CFG.quiz.steps[idx].placeholder = 'Введите значение';
+        }
+        renderAdminQuiz();
+      });
+    });
+
+    qWrap.querySelectorAll('.adm-q-del').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (CFG.quiz.steps.length <= 1) { alert('В квизе должен остаться хотя бы 1 шаг.'); return; }
+        CFG.quiz.steps.splice(Number(btn.dataset.i), 1);
+        renderAdminQuiz();
+      });
+    });
+  }
+
+  function renderAdminCrm() {
+    var listEl = document.getElementById('adm-crm-list');
+    if (!listEl) return;
+    var filterVal = (document.getElementById('adm-crm-filter') || {}).value || 'all';
+    var leads = loadCrmLeads();
+    updateCrmBadge();
+    var filtered = leads.filter(function (item) {
+      return filterVal === 'all' || (item.status || 'Новая') === filterVal;
+    });
+    listEl.innerHTML = '';
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="padding:18px;border:1px dashed var(--border);border-radius:10px;text-align:center;color:var(--ink-muted);font-size:12.5px;">Заявок пока нет. Оставьте тестовую заявку через любую форму или квиз на сайте — она сразу появится здесь.</div>';
       return;
     }
-    wrap.innerHTML = leads.map(function (l) {
-      return '<div style="padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);font-size:12.5px;">' +
-        '<strong>' + esc(l.name) + '</strong> · <span style="font-family:var(--font-mono);">' + esc(l.phone) + '</span> · <span style="color:var(--ink-muted);">' + esc(l.date) + '</span>' +
-        '<div style="color:var(--ink-muted);margin-top:3px;">Источник: ' + esc(l.source) + (l.comment ? ' | ' + esc(l.comment) : '') + (l.meta ? ' | ' + esc(l.meta) : '') + '</div>' +
-      '</div>';
-    }).join('');
+    var statuses = ['Новая', 'В работе', 'Договор', 'Архив'];
+    filtered.forEach(function (item) {
+      var box = document.createElement('div');
+      box.style.cssText = 'padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);display:flex;flex-direction:column;gap:6px;';
+      var opts = statuses.map(function (st) {
+        return '<option value="' + st + '"' + ((item.status || 'Новая') === st ? ' selected' : '') + '>' + st + '</option>';
+      }).join('');
+      var isTestLocal = String(item.delivery || '').indexOf('Тест без сервера') !== -1;
+      var badgeBg = isTestLocal ? 'rgba(217,119,6,.12);color:#92400e;' : 'rgba(22,163,74,.12);color:#166534;';
+      box.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+            '<strong style="font-size:13.5px;">' + esc(item.name || 'Без имени') + '</strong>' +
+            '<a href="tel:' + esc(String(item.phone || '').replace(/[^\d+]/g, '')) + '" style="font-family:var(--font-mono);font-size:12.5px;color:var(--accent);font-weight:700;">' + esc(item.phone || '') + '</a>' +
+            '<span style="font-size:11px;padding:2px 8px;border-radius:99px;' + badgeBg + '">' + esc(item.delivery || 'CRM') + '</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;align-items:center;">' +
+            '<span style="font-size:11px;color:var(--ink-muted);">' + esc(item.date || '') + '</span>' +
+            '<select class="form-input adm-crm-st" data-id="' + esc(item.id) + '" style="width:auto;padding:4px 8px;font-size:11.5px;">' + opts + '</select>' +
+            '<button type="button" class="btn btn-outline btn-sm adm-crm-del" data-id="' + esc(item.id) + '" style="padding:4px 8px;font-size:11px;">×</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="font-size:12px;color:var(--ink-muted);"><strong>Источник:</strong> ' + esc(item.source || '—') + (item.meta ? ' · ' + esc(item.meta) : '') + '</div>' +
+        (item.comment ? '<div style="font-size:12px;"><strong>Комментарий:</strong> ' + esc(item.comment) + '</div>' : '');
+      listEl.appendChild(box);
+    });
+
+    listEl.querySelectorAll('.adm-crm-st').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var all = loadCrmLeads();
+        for (var k = 0; k < all.length; k++) {
+          if (all[k].id === sel.dataset.id) { all[k].status = sel.value; break; }
+        }
+        saveCrmLeads(all);
+      });
+    });
+    listEl.querySelectorAll('.adm-crm-del').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var all = loadCrmLeads().filter(function (x) { return x.id !== btn.dataset.id; });
+        saveCrmLeads(all);
+        renderAdminCrm();
+      });
+    });
   }
 
   function collectAdminChanges() {
     CFG.brand.name = document.getElementById('adm-brand').value.trim();
     CFG.brand.sub = document.getElementById('adm-sub').value.trim();
+    CFG.brand.heroBadge = document.getElementById('adm-hero-badge').value.trim();
     CFG.brand.h1 = document.getElementById('adm-h1').value.trim();
     CFG.brand.heroDesc = document.getElementById('adm-hero-desc').value.trim();
     CFG.brand.years = document.getElementById('adm-years').value.trim();
     CFG.brand.projectsCount = document.getElementById('adm-projects').value.trim();
     CFG.brand.realizedCount = document.getElementById('adm-realized').value.trim();
+    CFG.brand.founderName = document.getElementById('adm-founder-name').value.trim();
+    CFG.brand.founderBio = document.getElementById('adm-founder-bio').value.trim();
 
     CFG.seo.domain = normalizeDomain(document.getElementById('adm-domain').value);
     CFG.seo.metrikaId = document.getElementById('adm-metrika-id').value.replace(/\D/g, '');
@@ -3739,32 +4550,122 @@
     CFG.contacts.phoneHref = rawTelDigits ? ('+' + rawTelDigits) : '';
     CFG.contacts.email = document.getElementById('adm-email').value.trim();
     CFG.contacts.address = document.getElementById('adm-address').value.trim();
+    CFG.contacts.hours = document.getElementById('adm-hours').value.trim();
     CFG.contacts.legal = document.getElementById('adm-legal').value.trim();
     CFG.contacts.telegram = document.getElementById('adm-tg').value.trim();
     CFG.contacts.whatsapp = document.getElementById('adm-wa').value.trim() || (rawTelDigits ? ('https://wa.me/' + rawTelDigits) : CFG.contacts.whatsapp);
     CFG.contacts.vk = document.getElementById('adm-vk').value.trim();
 
     CFG.integrations.thanksUrl = document.getElementById('adm-thanks-url').value.trim();
+    CFG.integrations.usePhp = document.getElementById('adm-use-php').checked;
     CFG.integrations.phpEndpoint = document.getElementById('adm-php-url').value.trim();
-    CFG.integrations.formSubmitEmail = document.getElementById('adm-formsubmit-email').value.trim();
-    CFG.integrations.web3formsKey = document.getElementById('adm-web3forms-key').value.trim();
-    CFG.integrations.emailjsCreds = document.getElementById('adm-emailjs').value.trim();
-    CFG.integrations.googleScriptUrl = document.getElementById('adm-gsheet').value.trim();
+    CFG.integrations.testCrmFallback = document.getElementById('adm-test-crm-fallback').checked;
+    CFG.integrations.useWebhook = document.getElementById('adm-use-webhook').checked;
     CFG.integrations.webhookUrl = document.getElementById('adm-webhook').value.trim();
-    CFG.integrations.telegramBotToken = document.getElementById('adm-tg-token').value.trim();
-    CFG.integrations.telegramChatId = document.getElementById('adm-tg-chat').value.trim();
-    CFG.integrations.vkPeerId = document.getElementById('adm-vk-peer').value.trim();
+    CFG.integrations.useGoogleSheet = document.getElementById('adm-use-gsheet').checked;
+    CFG.integrations.googleScriptUrl = document.getElementById('adm-gsheet').value.trim();
+    CFG.integrations.useFormSubmit = document.getElementById('adm-use-formsubmit').checked;
+    CFG.integrations.formSubmitEmail = document.getElementById('adm-formsubmit-email').value.trim();
+    CFG.integrations.useWeb3Forms = document.getElementById('adm-use-web3forms').checked;
+    CFG.integrations.web3formsKey = document.getElementById('adm-web3forms-key').value.trim();
+    CFG.integrations.useEmailJS = document.getElementById('adm-use-emailjs').checked;
+    CFG.integrations.emailjsCreds = document.getElementById('adm-emailjs').value.trim();
     CFG.integrations.successMessage = document.getElementById('adm-success-msg').value.trim();
+
+    CFG.calculator = CFG.calculator || {};
+    var prevDefArea = CFG.calculator.defaultArea;
+    var nextMin = Math.max(1, Number(document.getElementById('adm-calc-min-area').value) || 20);
+    var nextMax = Math.max(nextMin + 10, Number(document.getElementById('adm-calc-max-area').value) || 350);
+    var nextDef = Math.min(nextMax, Math.max(nextMin, Number(document.getElementById('adm-calc-def-area').value) || 65));
+    CFG.calculator.minArea = nextMin;
+    CFG.calculator.maxArea = nextMax;
+    CFG.calculator.defaultArea = nextDef;
+    if (prevDefArea !== nextDef) calcState.area = nextDef;
+    CFG.calculator.supervisionPerM2 = Math.max(0, Number(document.getElementById('adm-calc-sup').value) || 0);
+    CFG.calculator.btiPrice = Math.max(0, Number(document.getElementById('adm-calc-bti').value) || 0);
+    CFG.calculator.houseMult = Number(document.getElementById('adm-calc-house').value) || 1;
+    CFG.calculator.officeMult = Number(document.getElementById('adm-calc-office').value) || 1.05;
+    CFG.calculator.flatLabel = document.getElementById('adm-calc-flat-lbl').value.trim() || 'Квартира';
+    CFG.calculator.houseLabel = document.getElementById('adm-calc-house-lbl').value.trim() || 'Коттедж / дом';
+    CFG.calculator.officeLabel = document.getElementById('adm-calc-office-lbl').value.trim() || 'Офис / коммерция';
+    CFG.calculator.repairLabel = document.getElementById('adm-calc-rep-lbl').value.trim() || 'Ремонт с нашими бригадами';
+    CFG.calculator.furnitureLabel = document.getElementById('adm-calc-furn-lbl').value.trim() || 'Кухня / мебель нашего цеха';
+    CFG.calculator.curtainsLabel = document.getElementById('adm-calc-curt-lbl').value.trim() || 'Пошив штор и текстиль';
+    CFG.calculator.supervisionLabel = document.getElementById('adm-calc-sup-lbl').value.trim() || 'Авторский надзор';
+    CFG.calculator.btiLabel = document.getElementById('adm-calc-bti-lbl').value.trim() || 'Согласование в БТИ';
+
+    CFG.quiz = CFG.quiz || {};
+    CFG.quiz.showEstimate = document.getElementById('adm-quiz-show-est').checked;
+    CFG.quiz.defaultArea = Number(document.getElementById('adm-quiz-def-area').value) || 65;
+    CFG.quiz.repairRates = {
+      full: Math.max(0, Number(document.getElementById('adm-quiz-rep-full').value) || 0),
+      cosmetic: Math.max(0, Number(document.getElementById('adm-quiz-rep-cosm').value) || 0)
+    };
+    document.querySelectorAll('.adm-q-title').forEach(function (el) {
+      CFG.quiz.steps[Number(el.dataset.i)].title = el.value.trim();
+    });
+    document.querySelectorAll('.adm-q-opts').forEach(function (el) {
+      var arr = el.value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (arr.length) CFG.quiz.steps[Number(el.dataset.i)].options = arr;
+    });
+    document.querySelectorAll('.adm-q-ph').forEach(function (el) {
+      CFG.quiz.steps[Number(el.dataset.i)].placeholder = el.value.trim();
+    });
+    document.querySelectorAll('.adm-qo-lbl').forEach(function (el) {
+      CFG.quiz.steps[Number(el.dataset.i)].options[Number(el.dataset.j)].label = el.value.trim();
+    });
+    document.querySelectorAll('.adm-qo-sub').forEach(function (el) {
+      CFG.quiz.steps[Number(el.dataset.i)].options[Number(el.dataset.j)].sub = el.value.trim();
+    });
+    document.querySelectorAll('.adm-qo-price').forEach(function (el) {
+      CFG.quiz.steps[Number(el.dataset.i)].options[Number(el.dataset.j)].pricePerM2 = Number(el.value) || 2500;
+    });
+    document.querySelectorAll('.adm-qo-img').forEach(function (el) {
+      CFG.quiz.steps[Number(el.dataset.i)].options[Number(el.dataset.j)].img = el.value.trim();
+    });
+
+    document.querySelectorAll('.adm-s-url').forEach(function (el) { CFG.heroSlides[Number(el.dataset.i)].url = el.value.trim(); });
+    document.querySelectorAll('.adm-s-cap').forEach(function (el) { CFG.heroSlides[Number(el.dataset.i)].caption = el.value.trim(); });
 
     document.querySelectorAll('.adm-t-name').forEach(function (el) { CFG.tariffs[Number(el.dataset.i)].name = el.value.trim(); });
     document.querySelectorAll('.adm-t-price').forEach(function (el) { CFG.tariffs[Number(el.dataset.i)].pricePerM2 = Number(el.value) || 2500; });
     document.querySelectorAll('.adm-t-dur').forEach(function (el) { CFG.tariffs[Number(el.dataset.i)].duration = el.value.trim(); });
     document.querySelectorAll('.adm-t-pref').forEach(function (el) { CFG.tariffs[Number(el.dataset.i)].pricePrefix = el.value; });
+    document.querySelectorAll('.adm-t-desc').forEach(function (el) { CFG.tariffs[Number(el.dataset.i)].shortDesc = el.value.trim(); });
 
+    var catLabels = { flat: 'Квартира в ЖК', house: 'Загородный дом', commercial: 'Коммерция', kids: 'Детские' };
     document.querySelectorAll('.adm-p-title').forEach(function (el) { CFG.portfolio[Number(el.dataset.i)].title = el.value.trim(); });
     document.querySelectorAll('.adm-p-area').forEach(function (el) { CFG.portfolio[Number(el.dataset.i)].area = el.value.trim(); });
+    document.querySelectorAll('.adm-p-loc').forEach(function (el) { CFG.portfolio[Number(el.dataset.i)].location = el.value.trim(); });
     document.querySelectorAll('.adm-p-thumb').forEach(function (el) { CFG.portfolio[Number(el.dataset.i)].thumb = el.value.trim(); });
-    document.querySelectorAll('.adm-p-cat').forEach(function (el) { CFG.portfolio[Number(el.dataset.i)].category = el.value.trim(); });
+    document.querySelectorAll('.adm-p-cat').forEach(function (el) {
+      var idx = Number(el.dataset.i);
+      CFG.portfolio[idx].category = el.value.trim();
+      CFG.portfolio[idx].categoryLabel = catLabels[CFG.portfolio[idx].category] || 'Проект студии';
+    });
+    document.querySelectorAll('.adm-p-imgs').forEach(function (el) {
+      var idx = Number(el.dataset.i);
+      var arr = el.value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (arr.length) CFG.portfolio[idx].images = arr;
+    });
+
+    document.querySelectorAll('.adm-f-q').forEach(function (el) { CFG.faq[Number(el.dataset.i)].q = el.value.trim(); });
+    document.querySelectorAll('.adm-f-a').forEach(function (el) { CFG.faq[Number(el.dataset.i)].a = el.value.trim(); });
+
+    var newLogin = document.getElementById('adm-new-login').value.trim();
+    var newPass = document.getElementById('adm-new-pass').value;
+    if (newLogin || newPass) {
+      CFG.adminAuth = CFG.adminAuth || {};
+      var newSalt = 'shtrih_' + Math.random().toString(36).slice(2, 10);
+      var prevSalt = CFG.adminAuth.salt || 'shtrih_adm_2026';
+      CFG.adminAuth.salt = newSalt;
+      if (newLogin) CFG.adminAuth.loginHashes = [hashCredential(newSalt, newLogin)];
+      if (newPass) CFG.adminAuth.passHash = hashCredential(newSalt, newPass);
+      if (newLogin && !newPass) {
+        alert('Чтобы сменить логин без потери доступа, укажите также новый пароль.');
+        CFG.adminAuth.salt = prevSalt;
+      }
+    }
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(CFG));
     hydrateAll();
@@ -3785,7 +4686,7 @@
     collectAdminChanges();
     var dom = normalizeDomain(CFG.seo.domain);
     var host = dom.replace(/^https?:\/\//i, '');
-    var txt = 'User-agent: *\nAllow: /\nClean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&ysclid /\n\nUser-agent: Yandex\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ' + dom + '/sitemap.xml\nHost: ' + host + '\n';
+    var txt = 'User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /config.secret.php\nDisallow: /data/\nDisallow: /admin/\nClean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&ysclid /\n\nUser-agent: Yandex\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ' + dom + '/sitemap.xml\nHost: ' + host + '\n';
     downloadTextFile('robots.txt', txt, 'text/plain');
   });
 
@@ -3816,37 +4717,161 @@
       '<link rel="canonical" href="' + esc(dom) + '/privacy.html" />' +
       '<style>body{font-family:Manrope,Arial,sans-serif;background:#f6f4ef;color:#14171d;line-height:1.65;margin:0;padding:32px 16px;}article{max-width:860px;margin:0 auto;background:#fff;padding:32px;border-radius:16px;border:1px solid rgba(20,23,29,.12);}h1{margin-top:0;}a{color:#d9232a;}</style>' +
       '<' + '/head><body><article>' +
-      '<p><a href="index.html">← Вернуться на сайт ' + esc(CFG.brand.name) + '</a></p>' +
+      '<p><a href="./">← Вернуться на сайт ' + esc(CFG.brand.name) + '</a></p>' +
       '<h1>Политика обработки персональных данных (152-ФЗ)</h1>' +
       '<p>Оператор: <strong>' + esc(CFG.contacts.legal) + '</strong> (' + esc(CFG.brand.name) + ').</p>' +
-      '<p>Данные (имя, телефон, email, параметры объекта) собираются исключительно для расчёта сметы, консультации и исполнения договоров в соответствии с № 152-ФЗ и хранятся на территории РФ.</p>' +
+      '<p>Персональные данные (имя, телефон, email, параметры объекта) собираются при добровольном согласии Пользователя для расчёта сметы, консультации и исполнения договора. При использовании российского хостинга и скрипта <code>send.php</code> обработка ведётся на территории РФ (ч. 5 ст. 18 152-ФЗ). Передача допускается только техническим обработчикам приёма заявок, подключённой CRM и веб-аналитики (Яндекс Метрика).</p>' +
       '<p>Адрес: ' + esc(CFG.contacts.address) + '<br>Телефон: ' + esc(CFG.contacts.phoneDisplay) + '<br>Email для отзыва согласия: ' + esc(CFG.contacts.email) + '</p>' +
-      '</article><' + '/body><' + '/html>';
+      '</article><script>if(location.protocol==="file:"){document.querySelectorAll("a[href^=\\"./\\"]").forEach(function(a){a.setAttribute("href",a.getAttribute("href").replace(/^\\.\\//,"index.html"));});}<' + '/script><' + '/body><' + '/html>';
     downloadTextFile('privacy.html', html, 'text/html');
+  });
+
+  document.getElementById('adm-sec-smtp-preset').addEventListener('change', function () {
+    var v = this.value;
+    var hostEl = document.getElementById('adm-sec-smtp-host');
+    var portEl = document.getElementById('adm-sec-smtp-port');
+    if (v === 'yandex') { hostEl.value = 'ssl://smtp.yandex.ru'; portEl.value = '465'; }
+    else if (v === 'mailru') { hostEl.value = 'ssl://smtp.mail.ru'; portEl.value = '465'; }
+    else if (v === 'none') { hostEl.value = ''; portEl.value = '25'; }
+  });
+
+  document.getElementById('adm-dl-secret').addEventListener('click', function () {
+    function phpStr(s) { return "'" + String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"; }
+    var toEmail = document.getElementById('adm-sec-email').value.trim();
+    var smtpHost = document.getElementById('adm-sec-smtp-host').value.trim();
+    var smtpPort = parseInt(document.getElementById('adm-sec-smtp-port').value, 10) || 465;
+    var smtpUser = document.getElementById('adm-sec-smtp-user').value.trim();
+    var smtpPass = document.getElementById('adm-sec-smtp-pass').value;
+    var fromEmail = smtpUser || toEmail;
+    var php = "<?php\n// Секретные настройки для send.php (загрузите на сервер рядом с send.php; НЕ добавляйте в публичный index.html!)\n" +
+      "$TO_EMAIL           = " + phpStr(toEmail) + ";\n" +
+      "$FROM_EMAIL         = " + phpStr(fromEmail) + ";\n" +
+      "$SMTP_HOST          = " + phpStr(smtpHost) + ";\n" +
+      "$SMTP_PORT          = " + smtpPort + ";\n" +
+      "$SMTP_USER          = " + phpStr(smtpUser) + ";\n" +
+      "$SMTP_PASS          = " + phpStr(smtpPass) + ";\n" +
+      "$SERVER_WEBHOOK_URL = " + phpStr(document.getElementById('adm-sec-webhook').value.trim()) + ";\n" +
+      "$VK_GROUP_TOKEN     = " + phpStr(document.getElementById('adm-sec-vk-token').value.trim()) + ";\n" +
+      "$VK_PEER_ID         = " + phpStr(document.getElementById('adm-sec-vk-peer').value.trim()) + ";\n" +
+      "$TG_BOT_TOKEN       = " + phpStr(document.getElementById('adm-sec-tg-token').value.trim()) + ";\n" +
+      "$TG_CHAT_ID         = " + phpStr(document.getElementById('adm-sec-tg-chat').value.trim()) + ";\n";
+    downloadTextFile('config.secret.php', php, 'application/x-httpd-php');
+  });
+
+  document.getElementById('adm-check-server').addEventListener('click', function () {
+    var phpUrl = document.getElementById('adm-php-url').value.trim() || 'send.php';
+    var st = document.getElementById('adm-test-status');
+    st.className = 'form-status';
+    st.style.display = 'block';
+    st.textContent = 'Проверка сервера (' + phpUrl + '?check=1)...';
+    var sep = phpUrl.indexOf('?') === -1 ? '?' : '&';
+    fetch(phpUrl + sep + 'check=1', { cache: 'no-store' })
+      .then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (d) {
+          if (r.ok && d && d.ok) {
+            var ch = (d.configured && d.configured.length) ? d.configured.join(', ') : 'пока не настроены (проверьте send.php / config.secret.php)';
+            st.className = 'form-status ok';
+            st.textContent = 'PHP ' + d.php + ' работает! Каналы: ' + ch + ' | cURL: ' + (d.curl ? 'да' : 'нет') + ' | mail(): ' + (d.mail ? 'да' : 'нет') + ' | папка data/: ' + (d.data_writable ? 'доступна' : 'нет прав записи');
+          } else {
+            st.className = 'form-status err';
+            st.textContent = 'PHP-обработчик не ответил JSON (HTTP ' + r.status + '). На GitHub Pages / статике PHP не выполняется — используйте Webhook или FormSubmit.';
+          }
+        });
+      })
+      .catch(function () {
+        st.className = 'form-status err';
+        st.textContent = 'Не удалось проверить ' + phpUrl + ' (возможно, сайт открыт локально без PHP-сервера).';
+      });
   });
 
   document.getElementById('adm-test-lead').addEventListener('click', function () {
     collectAdminChanges();
+    var st = document.getElementById('adm-test-status');
+    st.className = 'form-status';
+    st.textContent = 'Отправка тестовой заявки и проверка ответа...';
+    st.style.display = 'block';
     var testPayload = {
       date: new Date().toLocaleString('ru-RU'),
       source: 'Тест из Админ-панели',
       name: 'Тестовый клиент',
       phone: '+7 (903) 000-00-00',
-      comment: 'Проверка отправки по настроенным каналам',
+      comment: 'Проверка доставки заявки',
       meta: 'Домен: ' + CFG.seo.domain,
-      page: location.href
+      page: location.href,
+      website: '',
+      consent: true,
+      formRenderedAt: Date.now() - 5000
     };
-    saveLeadToLog(testPayload);
-    dispatchLeadChannels(testPayload);
-    renderAdminLeads();
-    var st = document.getElementById('adm-test-status');
-    st.className = 'form-status ok';
-    st.textContent = 'Тестовая заявка отправлена по активным каналам и сохранена во вкладке «Заявки».';
+    dispatchLeadChannels(testPayload).then(function (outcome) {
+      if (outcome.ok) {
+        var isFallback = outcome.mode === 'crm_fallback';
+        recordCrmLead(testPayload, isFallback ? 'Тест без сервера (внутренняя CRM)' : ('Тест (' + (outcome.channels || ['сервер']).join(', ') + ')'));
+        renderAdminCrm();
+        st.className = 'form-status ok';
+        if (isFallback) {
+          st.textContent = 'Тест сохранён во «Внутренняя CRM» (сервер ещё не подключён: ' + (outcome.warning || 'локальный режим') + '). Почтовая доставка заработает после загрузки send.php + config.secret.php на хостинг.';
+        } else {
+          st.textContent = 'Доставка подтверждена (' + (outcome.channels || ['сервер']).join(', ') + ')! Проверьте почту и вкладку «Внутренняя CRM».';
+        }
+      } else {
+        st.className = 'form-status err';
+        st.textContent = 'Не доставлено: ' + outcome.error;
+      }
+    });
   });
 
-  document.getElementById('adm-clear-leads').addEventListener('click', function () {
-    localStorage.removeItem(LEADS_KEY);
-    renderAdminLeads();
+  document.getElementById('adm-crm-filter').addEventListener('change', renderAdminCrm);
+  document.getElementById('adm-crm-clear').addEventListener('click', function () {
+    if (!confirm('Очистить локальный журнал заявок в этом браузере?')) return;
+    saveCrmLeads([]);
+    renderAdminCrm();
+  });
+  document.getElementById('adm-crm-export').addEventListener('click', function () {
+    var list = loadCrmLeads();
+    if (!list.length) { alert('Во внутренней CRM пока нет заявок.'); return; }
+    function csvCell(v) { return '"' + String(v || '').replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"'; }
+    var rows = [['Дата', 'Статус', 'Имя', 'Телефон', 'Источник', 'Детали', 'Комментарий', 'Доставка'].join(';')];
+    list.forEach(function (r) {
+      rows.push([r.date, r.status, r.name, r.phone, r.source, r.meta, r.comment, r.delivery].map(csvCell).join(';'));
+    });
+    downloadTextFile('leads-crm.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+  });
+  document.getElementById('adm-crm-import-btn').addEventListener('click', function () {
+    document.getElementById('adm-crm-import-file').click();
+  });
+  document.getElementById('adm-crm-import-file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function (ev) {
+      var lines = String(ev.target.result || '').split(/\r?\n/).filter(Boolean);
+      var list = loadCrmLeads();
+      var added = 0;
+      lines.forEach(function (ln) {
+        try {
+          var obj = JSON.parse(ln);
+          if (obj && (obj.phone || obj.name)) {
+            list.unshift({
+              id: 'srv_' + Math.random().toString(36).slice(2, 9),
+              date: obj.date || '',
+              source: obj.source || 'Сервер (leads.jsonl)',
+              name: obj.name || '',
+              phone: obj.phone || '',
+              comment: obj.comment || '',
+              meta: obj.meta || '',
+              delivery: 'Импорт с сервера (' + ((obj.delivered || []).join(', ') || 'data/leads.jsonl') + ')',
+              status: 'Новая'
+            });
+            added++;
+          }
+        } catch (err) {}
+      });
+      saveCrmLeads(list);
+      renderAdminCrm();
+      alert('Импортировано заявок из leads.jsonl: ' + added);
+      e.target.value = '';
+    };
+    rd.readAsText(f, 'utf-8');
   });
 
   document.querySelectorAll('.admin-tab-btn').forEach(function (btn) {
@@ -3858,6 +4883,14 @@
     });
   });
 
+  document.getElementById('adm-add-slide').addEventListener('click', function () {
+    CFG.heroSlides.push({
+      url: CFG.heroSlides[0] ? CFG.heroSlides[0].url : 'images/logo.png',
+      caption: 'Новый интерьер студии ШТРИХ ИНТЕРЬЕР'
+    });
+    renderAdminSlides();
+  });
+
   document.getElementById('adm-add-project').addEventListener('click', function () {
     CFG.portfolio.unshift({
       title: 'НОВЫЙ ПРОЕКТ',
@@ -3865,10 +4898,26 @@
       categoryLabel: 'Квартира в ЖК',
       area: '70 м²',
       location: 'Москва',
-      thumb: CFG.heroSlides[0].url,
-      images: [CFG.heroSlides[0].url]
+      thumb: CFG.heroSlides[0] ? CFG.heroSlides[0].url : '',
+      images: [CFG.heroSlides[0] ? CFG.heroSlides[0].url : '']
     });
     renderAdminPortfolio();
+  });
+
+  document.getElementById('adm-add-faq').addEventListener('click', function () {
+    CFG.faq.push({ q: 'Новый вопрос', a: 'Подробный ответ студии.' });
+    renderAdminFaq();
+  });
+
+  document.getElementById('adm-add-qstep').addEventListener('click', function () {
+    CFG.quiz = CFG.quiz || { steps: [] };
+    CFG.quiz.steps.push({
+      key: 'custom_' + Date.now(),
+      title: (CFG.quiz.steps.length + 1) + '. Дополнительный вопрос',
+      type: 'pills',
+      options: ['Вариант 1', 'Вариант 2']
+    });
+    renderAdminQuiz();
   });
 
   document.getElementById('adm-apply').addEventListener('click', function () { collectAdminChanges(); closeAllModals(); });
@@ -3905,7 +4954,7 @@
   });
 
   document.getElementById('adm-reset').addEventListener('click', function () {
-    if (!confirm('Сбросить все локальные изменения?')) return;
+    if (!confirm('Сбросить локальный черновик в браузере к значениям файла?')) return;
     localStorage.removeItem(STORAGE_KEY);
     CFG = deepClone(window.DEFAULT_SITE_CONFIG);
     hydrateAll();
@@ -3919,6 +4968,7 @@
     renderTariffs();
     updateCalculator();
     renderFaq();
+    renderQuiz();
     bindAllDynamicTriggers();
   }
 
@@ -3939,13 +4989,12 @@
   });
 
   hydrateAll();
-  renderQuiz();
   initCaseStudy();
   initScrollReveal();
   initYandexMetrika();
   initVkPixel();
 
-  if (location.search.indexOf('admin') !== -1 || location.hash === '#admin') {
+  if (location.search.indexOf('admin') !== -1 || location.hash === '#admin' || /(?:^|\/)admin\/?$/i.test(location.pathname)) {
     requestAdminAccess();
   } else if (location.hash && location.hash.length > 1) {
     var hashTarget = document.getElementById(location.hash.slice(1));
