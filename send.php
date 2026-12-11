@@ -47,13 +47,16 @@ $text = "Новая заявка: ШТРИХ ИНТЕРЬЕР\n"
       . "Дата: " . date('d.m.Y H:i:s') . "\n";
 
 // 1. Отправка на Email
-$subject = '=?UTF-8?B?' . base64_encode('Новая заявка ШТРИХ ИНТЕРЬЕР: ' . $name) . '?=';
+$safeName = str_replace(["\r", "\n"], ' ', $name);
+$subject = '=?UTF-8?B?' . base64_encode('Новая заявка ШТРИХ ИНТЕРЬЕР: ' . $safeName) . '?=';
 $headers = [
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'From: noreply@' . ($_SERVER['HTTP_HOST'] ?? 'inovikova.com'),
 ];
 $mailSent = @mail($TO_EMAIL, $subject, $text, implode("\r\n", $headers));
+$vkSent = false;
+$tgSent = false;
 
 // 2. Отправка в личные сообщения / беседу ВКонтакте (работает в РФ без ограничений)
 if ($VK_GROUP_TOKEN !== '' && $VK_PEER_ID !== '' && function_exists('curl_init')) {
@@ -70,8 +73,10 @@ if ($VK_GROUP_TOKEN !== '' && $VK_PEER_ID !== '' && function_exists('curl_init')
             'v' => '5.199',
         ]),
     ]);
-    @curl_exec($ch);
+    $vkResp = @curl_exec($ch);
+    $vkCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
+    $vkSent = ($vkResp !== false && $vkCode >= 200 && $vkCode < 300);
 }
 
 // 3. Отправка в Telegram с сервера
@@ -84,8 +89,10 @@ if ($TG_BOT_TOKEN !== '' && $TG_CHAT_ID !== '' && function_exists('curl_init')) 
         CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
         CURLOPT_POSTFIELDS => json_encode(['chat_id' => $TG_CHAT_ID, 'text' => $text]),
     ]);
-    @curl_exec($ch);
+    $tgResp = @curl_exec($ch);
+    $tgCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
+    $tgSent = ($tgResp !== false && $tgCode >= 200 && $tgCode < 300);
 }
 
-echo json_encode(['ok' => $mailSent]);
+echo json_encode(['ok' => ($mailSent || $vkSent || $tgSent)]);

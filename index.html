@@ -333,11 +333,18 @@
       border-radius: var(--radius-sm);
       font-weight: 700;
       font-size: 13.5px;
+      line-height: 1.28;
+      max-width: 100%;
       cursor: pointer;
       border: 1px solid transparent;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
       text-align: center;
+    }
+
+    .header-cta-desk {
+      white-space: nowrap;
     }
 
     .btn:active { transform: translateY(1px); }
@@ -509,12 +516,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
       font-size: 12px;
+      line-height: 1.35;
       font-weight: 600;
+      max-width: 100%;
       margin-bottom: 12px;
     }
 
@@ -887,6 +896,7 @@
       background: var(--bg);
       font-size: 12.5px;
       font-weight: 600;
+      text-align: left;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -925,7 +935,7 @@
       font-family: var(--font-display);
       font-size: clamp(28px, 3.2vw, 40px);
       font-weight: 700;
-      line-height: 1.05;
+      line-height: 1.15;
       color: #fff;
     }
 
@@ -941,7 +951,8 @@
     }
 
     .calc-breakdown-row { display: flex; justify-content: space-between; gap: 10px; }
-    .calc-breakdown-row strong { color: #fff; text-align: right; }
+    .calc-breakdown-row span { flex-shrink: 0; }
+    .calc-breakdown-row strong { color: #fff; text-align: right; min-width: 0; }
 
     /* =========================================================================
        ЭКРАН 5: 8-ШАГОВЫЙ КВИЗ
@@ -1065,7 +1076,7 @@
 
     .ba-label.left { left: 10px; }
     .ba-label.right { right: 10px; }
-    .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+    .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
     .case-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
     .case-thumb { aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; border: 2px solid transparent; cursor: pointer; padding: 0; background: none; }
     .case-thumb.active { border-color: var(--accent); }
@@ -1288,6 +1299,9 @@
 
     @media (max-width: 600px) {
       .header-phone, .header-cta-desk { display: none; }
+      .btn { padding: 11px 16px; min-height: 44px; }
+      .btn-sm { padding: 9px 14px; min-height: 38px; }
+      .hero-badge, .hero-author-strip { border-radius: 14px; }
       .tariffs-grid,
       .portfolio-grid,
       .usp-grid,
@@ -1441,12 +1455,12 @@
           </div>
 
           <div class="portfolio-head-right">
-            <div class="filter-bar" id="portfolio-filters" role="tablist" aria-label="Фильтр портфолио">
-              <button type="button" class="chip-btn active" data-filter="all">Все</button>
-              <button type="button" class="chip-btn" data-filter="flat">Квартиры</button>
-              <button type="button" class="chip-btn" data-filter="house">Коттеджи</button>
-              <button type="button" class="chip-btn" data-filter="commercial">Офисы</button>
-              <button type="button" class="chip-btn" data-filter="kids">Детские</button>
+            <div class="filter-bar" id="portfolio-filters" role="group" aria-label="Фильтр портфолио">
+              <button type="button" class="chip-btn active" data-filter="all" aria-pressed="true">Все</button>
+              <button type="button" class="chip-btn" data-filter="flat" aria-pressed="false">Квартиры</button>
+              <button type="button" class="chip-btn" data-filter="house" aria-pressed="false">Коттеджи</button>
+              <button type="button" class="chip-btn" data-filter="commercial" aria-pressed="false">Офисы</button>
+              <button type="button" class="chip-btn" data-filter="kids" aria-pressed="false">Детские</button>
             </div>
             <div style="display:flex;gap:5px;align-items:center;" id="portfolio-pager">
               <button type="button" class="btn btn-outline btn-sm" id="pg-prev">←</button>
@@ -1577,7 +1591,7 @@
         <div class="quiz-shell">
           <div class="quiz-top">
             <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;" id="quiz-step-label">ШАГ 1 ИЗ 8</span>
-            <span style="font-size:12.5px;color:var(--ink-muted);" id="quiz-progress-pct">13% завершено</span>
+            <span style="font-size:12.5px;color:var(--ink-muted);" id="quiz-progress-pct">11% завершено</span>
           </div>
           <div class="quiz-progress-track">
             <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
@@ -1785,7 +1799,7 @@
           </div>
 
           <div style="padding-top:11px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-muted);" id="cnt-legal">
-            Реквизиты: ИП Новикова Ирина (заполните ИНН / ОГРНИП перед публикацией)
+            Реквизиты: ИП Новикова Ирина
           </div>
         </div>
 
@@ -2004,6 +2018,7 @@
           <div class="form-field"><label>Число проектов</label><input id="adm-projects" class="form-input" /></div>
           <div class="form-field"><label>Реализовано объектов</label><input id="adm-realized" class="form-input" /></div>
           <div class="form-field"><label>Telegram</label><input id="adm-tg" class="form-input" /></div>
+          <div class="form-field"><label>WhatsApp</label><input id="adm-wa" class="form-input" /></div>
           <div class="form-field"><label>ВКонтакте</label><input id="adm-vk" class="form-input" /></div>
         </div>
         <div class="form-field"><label>Текст на первом экране</label><textarea id="adm-hero-desc" rows="2" class="form-input"></textarea></div>
@@ -2073,7 +2088,7 @@
           <div class="form-field"><label>Telegram Chat ID</label><input id="adm-tg-chat" class="form-input" placeholder="-1001234567890" /></div>
         </div>
         <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
-          <div class="form-field" style="flex:1;min-width:240px;margin-bottom:0;"><label>Текст уведомления после отправки (если без редиректа)</label><input id="adm-success-msg" class="form-input" /></div>
+          <div class="form-field" style="flex:1;min-width:min(240px,100%);margin-bottom:0;"><label>Текст уведомления после отправки (если без редиректа)</label><input id="adm-success-msg" class="form-input" /></div>
           <button type="button" class="btn btn-dark btn-sm" id="adm-test-lead">Отправить тестовую заявку</button>
         </div>
         <div id="adm-test-status" class="form-status" style="margin-top:8px;"></div>
@@ -2144,7 +2159,7 @@
       telegram: 'https://t.me/shtrih_interior',
       whatsapp: 'https://wa.me/79037864084',
       vk: 'https://vk.ru/shtrih_interior',
-      legal: 'ИП Новикова Ирина · ИНН / ОГРНИП (заполните перед публикацией)',
+      legal: 'ИП Новикова Ирина',
       copyright: '© 2026 ШТРИХ ИНТЕРЬЕР. Все права защищены.'
     },
     integrations: {
@@ -2679,7 +2694,14 @@
   function initScrollReveal() {
     var items = document.querySelectorAll('.reveal-section');
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    items.forEach(function (el) { el.classList.add('will-animate'); });
+    items.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        el.classList.add('is-visible');
+      } else {
+        el.classList.add('will-animate');
+      }
+    });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
@@ -2687,8 +2709,10 @@
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
+    items.forEach(function (el) {
+      if (el.classList.contains('will-animate')) io.observe(el);
+    });
   }
 
   // =========================================================================
@@ -2941,8 +2965,12 @@
 
   document.querySelectorAll('#portfolio-filters .chip-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('#portfolio-filters .chip-btn').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('#portfolio-filters .chip-btn').forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       currentFilter = btn.dataset.filter;
       portfolioPage = 0;
       renderPortfolio();
@@ -3013,7 +3041,11 @@
       '<p style="font-size:14px;margin-bottom:12px;">' + esc(t.shortDesc) + '</p>' +
       '<ul style="list-style:none;margin-bottom:14px;font-size:13.5px;">' + feats + '</ul>' +
       '<div style="padding:12px 14px;border-radius:8px;background:var(--bg);border-left:3px solid var(--accent);font-size:13px;margin-bottom:16px;">' + esc(t.modalNote || '') + '</div>' +
-      '<button type="button" class="btn btn-primary btn-block" onclick="document.querySelector(\'#modal-info .modal-close\').click();openLeadModal(\'Заказ: ' + esc(t.name).replace(/'/g, '') + '\');">Оставить заявку по тарифу</button>';
+      '<button type="button" class="btn btn-primary btn-block" id="mi-order-btn">Оставить заявку по тарифу</button>';
+    document.getElementById('mi-order-btn').addEventListener('click', function () {
+      closeAllModals();
+      openLeadModal('Заказ: ' + t.name);
+    });
     openModal('modal-info');
   }
 
@@ -3095,7 +3127,7 @@
   function renderQuiz() {
     var total = QUIZ_STEPS.length;
     var body = document.getElementById('quiz-body');
-    var pct = Math.min(100, Math.round(((quizStep + 1) / total) * 100));
+    var pct = Math.min(100, Math.round(((quizStep + 1) / (total + 1)) * 100));
 
     if (quizStep >= total) {
       trackGoal('quiz_complete');
@@ -3108,7 +3140,7 @@
       }).join('\n');
 
       body.innerHTML =
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start;">' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;align-items:start;">' +
           '<div style="padding:18px;border-radius:var(--radius-md);background:var(--bg);border:1px solid var(--border);">' +
             '<div class="sec-kicker">ВАШИ ПАРАМЕТРЫ</div>' +
             '<h3 style="font-family:var(--font-display);font-size:26px;font-weight:600;margin-bottom:10px;">Бриф собран</h3>' +
@@ -3176,6 +3208,15 @@
       quizStep++;
       renderQuiz();
     });
+    var textInp = document.getElementById('quiz-text-inp');
+    if (textInp) {
+      textInp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('quiz-next').click();
+        }
+      });
+    }
   }
 
   // =========================================================================
@@ -3272,7 +3313,9 @@
     document.getElementById('ml-title').textContent = 'Обсудить ваш проект';
     document.getElementById('ml-sub').textContent = subText || 'Мы свяжемся с вами в рабочее время, уточним планировку и подготовим расчёт.';
     var cmt = document.getElementById('ml-comment');
-    if (metaText && !cmt.value) cmt.placeholder = metaText;
+    cmt.placeholder = metaText || 'Город, ЖК, площадь или вопрос';
+    var st = document.querySelector('#modal-lead-form .form-status');
+    if (st) { st.className = 'form-status'; st.textContent = ''; }
     openModal('modal-lead');
   };
 
@@ -3426,11 +3469,25 @@
       return;
     }
 
+    var nameVal = ((form.querySelector('[name="name"]') || {}).value || '').trim();
+    var phoneVal = ((form.querySelector('[name="phone"]') || {}).value || '').trim();
+    var phoneDigits = phoneVal.replace(/\D/g, '');
+    if (!nameVal) {
+      status.className = 'form-status err';
+      status.textContent = 'Пожалуйста, укажите ваше имя.';
+      return;
+    }
+    if (phoneDigits.length < 10) {
+      status.className = 'form-status err';
+      status.textContent = 'Пожалуйста, укажите корректный номер телефона (минимум 10 цифр).';
+      return;
+    }
+
     var payload = {
       date: new Date().toLocaleString('ru-RU'),
       source: form.dataset.source || 'Форма сайта',
-      name: ((form.querySelector('[name="name"]') || {}).value || '').trim(),
-      phone: ((form.querySelector('[name="phone"]') || {}).value || '').trim(),
+      name: nameVal,
+      phone: phoneVal,
       comment: ((form.querySelector('[name="comment"]') || {}).value || '').trim(),
       meta: ((form.querySelector('[name="meta"]') || {}).value || '').trim(),
       page: location.href
@@ -3544,6 +3601,7 @@
     document.getElementById('adm-projects').value = CFG.brand.projectsCount;
     document.getElementById('adm-realized').value = CFG.brand.realizedCount;
     document.getElementById('adm-tg').value = CFG.contacts.telegram;
+    document.getElementById('adm-wa').value = CFG.contacts.whatsapp || '';
     document.getElementById('adm-vk').value = CFG.contacts.vk;
     document.getElementById('adm-hero-desc').value = CFG.brand.heroDesc;
 
@@ -3676,11 +3734,14 @@
     CFG.seo.ogImage = document.getElementById('adm-og-img').value.trim();
 
     CFG.contacts.phoneDisplay = document.getElementById('adm-phone').value.trim();
-    CFG.contacts.phoneHref = '+' + CFG.contacts.phoneDisplay.replace(/\D/g, '');
+    var rawTelDigits = CFG.contacts.phoneDisplay.replace(/\D/g, '');
+    if (rawTelDigits.length === 11 && rawTelDigits[0] === '8') rawTelDigits = '7' + rawTelDigits.slice(1);
+    CFG.contacts.phoneHref = rawTelDigits ? ('+' + rawTelDigits) : '';
     CFG.contacts.email = document.getElementById('adm-email').value.trim();
     CFG.contacts.address = document.getElementById('adm-address').value.trim();
     CFG.contacts.legal = document.getElementById('adm-legal').value.trim();
     CFG.contacts.telegram = document.getElementById('adm-tg').value.trim();
+    CFG.contacts.whatsapp = document.getElementById('adm-wa').value.trim() || (rawTelDigits ? ('https://wa.me/' + rawTelDigits) : CFG.contacts.whatsapp);
     CFG.contacts.vk = document.getElementById('adm-vk').value.trim();
 
     CFG.integrations.thanksUrl = document.getElementById('adm-thanks-url').value.trim();
@@ -3823,15 +3884,15 @@
     var serialized = markerStart + '\n  window.DEFAULT_SITE_CONFIG = ' + JSON.stringify(CFG, null, 2) + ';\n  ' + markerEnd;
     var outHtml = PRISTINE_DOC_HTML.slice(0, i1) + serialized + PRISTINE_DOC_HTML.slice(i2 + markerEnd.length);
     outHtml = outHtml
-      .replace(/<title id="seo-title">[\s\S]*?<\/title>/, '<title id="seo-title">' + esc(CFG.seo.title) + '</title>')
-      .replace(/<meta id="seo-description"[^>]*>/, '<meta id="seo-description" name="description" content="' + esc(CFG.seo.description) + '" />')
-      .replace(/<meta id="seo-keywords"[^>]*>/, '<meta id="seo-keywords" name="keywords" content="' + esc(CFG.seo.keywords) + '" />')
-      .replace(/<link id="seo-canonical"[^>]*>/, '<link id="seo-canonical" rel="canonical" href="' + esc(dom + '/') + '" />')
-      .replace(/<meta id="og-title"[^>]*>/, '<meta id="og-title" property="og:title" content="' + esc(CFG.seo.ogTitle || CFG.seo.title) + '" />')
-      .replace(/<meta id="og-description"[^>]*>/, '<meta id="og-description" property="og:description" content="' + esc(CFG.seo.ogDescription || CFG.seo.description) + '" />')
-      .replace(/<meta id="og-url"[^>]*>/, '<meta id="og-url" property="og:url" content="' + esc(dom + '/') + '" />')
-      .replace(/<meta id="og-image"[^>]*>/, '<meta id="og-image" property="og:image" content="' + esc(CFG.seo.ogImage) + '" />')
-      .replace(/<script id="schema-jsonld" type="application\/ld\+json">[\s\S]*?<\/script>/, '<script id="schema-jsonld" type="application/ld+json">\n  ' + buildSchemaJson(dom) + '\n  <' + '/script>');
+      .replace(/<title id="seo-title">[\s\S]*?<\/title>/, function () { return '<title id="seo-title">' + esc(CFG.seo.title) + '</title>'; })
+      .replace(/<meta id="seo-description"[^>]*>/, function () { return '<meta id="seo-description" name="description" content="' + esc(CFG.seo.description) + '" />'; })
+      .replace(/<meta id="seo-keywords"[^>]*>/, function () { return '<meta id="seo-keywords" name="keywords" content="' + esc(CFG.seo.keywords) + '" />'; })
+      .replace(/<link id="seo-canonical"[^>]*>/, function () { return '<link id="seo-canonical" rel="canonical" href="' + esc(dom + '/') + '" />'; })
+      .replace(/<meta id="og-title"[^>]*>/, function () { return '<meta id="og-title" property="og:title" content="' + esc(CFG.seo.ogTitle || CFG.seo.title) + '" />'; })
+      .replace(/<meta id="og-description"[^>]*>/, function () { return '<meta id="og-description" property="og:description" content="' + esc(CFG.seo.ogDescription || CFG.seo.description) + '" />'; })
+      .replace(/<meta id="og-url"[^>]*>/, function () { return '<meta id="og-url" property="og:url" content="' + esc(dom + '/') + '" />'; })
+      .replace(/<meta id="og-image"[^>]*>/, function () { return '<meta id="og-image" property="og:image" content="' + esc(CFG.seo.ogImage) + '" />'; })
+      .replace(/<script id="schema-jsonld" type="application\/ld\+json">[\s\S]*?<\/script>/, function () { return '<script id="schema-jsonld" type="application/ld+json">\n  ' + buildSchemaJson(dom) + '\n  <' + '/script>'; });
     downloadTextFile('index.html', outHtml, 'text/html');
   });
 
@@ -3886,6 +3947,9 @@
 
   if (location.search.indexOf('admin') !== -1 || location.hash === '#admin') {
     requestAdminAccess();
+  } else if (location.hash && location.hash.length > 1) {
+    var hashTarget = document.getElementById(location.hash.slice(1));
+    if (hashTarget) hashTarget.classList.add('is-visible');
   }
   </script>
 </body>
