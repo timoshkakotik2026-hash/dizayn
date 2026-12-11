@@ -1,0 +1,20 @@
+# Конфигурация Apache-сервера для сайта ШТРИХ ИНТЕРЬЕР
+AddDefaultCharset UTF-8
+
+# Страница ошибки 404
+ErrorDocument 404 /404.html
+
+# Принудительный HTTPS (раскомментируйте 3 строки ниже при включенном SSL на сервере)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Кэширование изображений и статики для высокой скорости Core Web Vitals
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

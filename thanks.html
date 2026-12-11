@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Спасибо за заявку — ШТРИХ ИНТЕРЬЕР</title>
+  <link rel="icon" type="image/png" href="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/c84b84e13ff0e233377dbcfdf86a0c3d.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #14171d;
+      --muted: #555e6d;
+      --border: rgba(20, 23, 29, 0.12);
+      --accent: #d9232a;
+      --accent-hover: #b81a20;
+      --ok: #138a57;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      height: 68px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: clamp(16px, 4vw, 48px);
+      background: rgba(246, 244, 239, 0.94);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: #fff; }
+    .phone {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: 0 20px 48px rgba(20, 23, 29, 0.08);
+    }
+    .ok-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(19, 138, 87, 0.12);
+      color: var(--ok);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 4.8vw, 48px);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .step {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .step strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .step span { color: var(--muted); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-outline { border-color: var(--border); color: var(--ink); background: transparent; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="https://inovikova.com/m/bb9a3097ec88ea97f1bc64ec1faf886e/c84b84e13ff0e233377dbcfdf86a0c3d.png" alt="ШТРИХ ИНТЕРЬЕР" />
+      <span>ШТРИХ ИНТЕРЬЕР</span>
+    </a>
+    <a class="phone" href="tel:+79037864084">+7 (903) 786-40-84</a>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="ok-badge">ЗАЯВКА ПРИНЯТА</div>
+      <h1 id="thx-title">Спасибо! Мы уже получили ваш запрос</h1>
+      <p class="lead" id="thx-lead">
+        Ирина Новикова свяжется с вами в ближайшее рабочее время (ежедневно с 10:00 до 20:00), уточнит детали планировки и подготовит расчёт бюджета и сроков.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <strong>01 · Связь в течение дня</strong>
+          <span>Позвоним или напишем в Telegram / WhatsApp по указанному номеру.</span>
+        </div>
+        <div class="step">
+          <strong>02 · Подбор примеров</strong>
+          <span>Покажем реализованные объекты под ваш бюджет и метраж.</span>
+        </div>
+        <div class="step">
+          <strong>03 · Встреча или замер</strong>
+          <span>Договоримся о выезде на объект или встрече в ТВК «Экспострой».</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">Вернуться на главную</a>
+        <a class="btn btn-dark" href="https://t.me/shtrih_interior" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn-outline" href="https://vk.ru/shtrih_interior" target="_blank" rel="noopener">Группа ВКонтакте</a>
+        <a class="btn btn-outline" href="index.html#portfolio">Смотреть портфолио</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        var raw = sessionStorage.getItem('shtrih_last_lead');
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        if (data && data.name) {
+          document.getElementById('thx-title').textContent = 'Спасибо, ' + data.name + '! Заявка принята';
+        }
+        if (data && data.source) {
+          document.getElementById('thx-lead').textContent =
+            'Ваш запрос («' + data.source + '») передан в студию. Ирина Новикова свяжется с вами по телефону ' + (data.phone || '') + ' в ближайшее рабочее время.';
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
