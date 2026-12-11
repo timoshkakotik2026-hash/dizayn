@@ -15,7 +15,8 @@
 - robots.txt          — правила для Яндекса, Google и AI-поиска
 - sitemap.xml         — карта сайта
 - llms.txt            — описание студии для нейропоиска
-- images/             — локальные картинки (logo.png и irina-novikova.jpg уже здесь)
+- logo.png            — логотип студии (лежит прямо в корне рядом с index.html)
+- irina-novikova.jpg  — фото руководителя студии (лежит прямо в корне рядом с index.html)
 
 
 ================================================================================
@@ -118,13 +119,13 @@
 строки (через .htaccess на Apache и через встроенный скрипт на статике/GitHub Pages).
 
 1. TIMEWEB / BEGET / REG.RU (PHP-ХОСТИНГ + APACHE):
-   - Загрузите все файлы папки в public_html (включая .htaccess, admin/, images/,
+   - Загрузите все файлы папки в public_html (включая .htaccess, admin/, logo.png, irina-novikova.jpg,
      send.php и ваш config.secret.php).
    - Включите PHP 7.4–8.3 и бесплатный SSL-сертификат.
    - В админке оставьте галочку ТОЛЬКО на send.php (чтобы не было дублей писем).
 
 2. GITHUB PAGES:
-   - Загрузите в корень репозитория все файлы (обязательно сохраните .nojekyll и admin/).
+   - Загрузите в корень репозитория все файлы (достаточно загрузить файлы в корень — logo.png и irina-novikova.jpg уже лежат в корне рядом с index.html и работают без подпапок).
    - PHP на GitHub Pages не работает: снимите галочку «send.php», включите ОДИН
      внешний канал (например Webhook CRM или FormSubmit.co) либо используйте
      удалённый https://ваш-домен-на-timeweb.ru/send.php (указав домен GitHub в
